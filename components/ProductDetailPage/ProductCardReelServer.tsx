@@ -28,9 +28,19 @@ export function getRelatedProducts(
     currentProduct.slug,
   ]);
   const restProducts = products.filter((p) => !alreadyShownSlugs.has(p.slug));
-  // Shuffle restProducts for randomness
+  // Seeded shuffle keeps SSR and client reel order identical for first paint.
+  let seed = 2166136261;
+  for (let i = 0; i < currentProduct.slug.length; i++) {
+    seed ^= currentProduct.slug.charCodeAt(i);
+    seed = Math.imul(seed, 16777619);
+  }
+  seed = seed >>> 0;
+  const nextRandom = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
   for (let i = restProducts.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(nextRandom() * (i + 1));
     [restProducts[i], restProducts[j]] = [restProducts[j], restProducts[i]];
   }
   // Combine related + random others

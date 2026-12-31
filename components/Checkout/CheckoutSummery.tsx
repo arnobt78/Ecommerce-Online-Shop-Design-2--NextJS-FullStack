@@ -140,13 +140,15 @@ export default function CheckoutSummery() {
             <div key={item.slug} className="flex items-center py-4">
               {/* Product Image with Quantity Badge */}
               <div className="relative mr-4">
-                <Image
-                  src={item.productImage}
-                  alt={item.productName}
-                  width={64}
-                  height={64}
-                  className="w-16 h-16 object-contain rounded border"
-                />
+                <div className="h-16 w-16 overflow-hidden rounded border">
+                  <Image
+                    src={item.productImage}
+                    alt={item.productName}
+                    width={64}
+                    height={64}
+                    className="h-16 w-16 object-contain cart-image-zoom"
+                  />
+                </div>
                 {/* Quantity Badge - positioned on top-right corner of image */}
                 <div className="absolute -top-2 -right-2 bg-black text-white text-xs font-bold rounded-md px-2 py-1 min-w-[20px] text-center">
                   {item.quantity}

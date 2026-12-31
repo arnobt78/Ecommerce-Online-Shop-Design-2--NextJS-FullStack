@@ -1,0 +1,220 @@
+"use client";
+
+// Snuzz PRO landing page. Try for free and Log in both start the email OTP demo.
+import { ChevronDown, Check, LogIn, Sparkles } from "lucide-react";
+import { RevealOnScroll, RevealWords } from "@/components/RevealOnScroll";
+import { Button } from "@/components/ui/button";
+import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
+import { useCart } from "@/context/CartContext";
+import { products } from "@/scripts/data/products";
+import Image from "next/image";
+import { useLanguage } from "@/context/LanguageContextNew";
+
+export default function ProPageClient() {
+  const { cartItems, setCartItems, cartOpen, setCartOpen } = useCart();
+  const { t } = useLanguage();
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+  // Use centralized product data for search functionality
+  const allProducts = products;
+
+  const productSectionRef = useRef<HTMLDivElement>(null);
+
+  const handleScrollDown = () => {
+    if (productSectionRef.current) {
+      productSectionRef.current.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <div className="">
+      {/* Hero Section */}
+      <div className="relative w-full bg-transparent overflow-hidden min-h-screen flex flex-col justify-center">
+        {/* Desktop Background Ellipse - Hanging from Top Center, single instance */}
+        <div
+          className="
+    absolute
+    left-0
+    top-[-713px]
+    w-screen
+    h-[1512px]
+    opacity-50
+    pointer-events-none
+    z-0
+    hidden sm:block
+  "
+          style={{
+            background:
+              "radial-gradient(50% 50% at 50% 50%, #3CF9FF 0%, #F5FFFF 100%)",
+            transform: "matrix(0, 1, 1, 0, 0, 0)",
+          }}
+        />
+        {/* Mobile Background Ellipse */}
+        <div
+          className="absolute w-[400px] h-[600px] left-1/2 top-[-300px] transform -translate-x-1/2 opacity-50 pointer-events-none z-0 block sm:hidden"
+          style={{
+            background:
+              "radial-gradient(50% 50% at 50% 50%, #3CF9FF 0%, #F5FFFF 100%)",
+            transform: "translateX(-50%) matrix(0, 1, 1, 0, 0, 0)",
+          }}
+        />
+
+        {/* Content Section */}
+        <section className="relative flex flex-col items-center justify-center px-2 sm:px-8 pt-0 sm:pt-24 text-center z-10 h-full">
+          <h1 className="text-3xl sm:text-4xl font-semibold text-gray-900 mb-6">
+            <RevealWords text={t("pro.hero.title")} />
+          </h1>
+
+          <RevealOnScroll delayMs={40}>
+            <div className="mb-8">
+              <p className="text-lg text-gray-700">{t("pro.hero.subtitle1")}</p>
+              <p className="text-lg text-gray-700">{t("pro.hero.subtitle2")}</p>
+            </div>
+          </RevealOnScroll>
+
+          <RevealOnScroll delayMs={80}>
+            <div className="flex items-center gap-2 sm:gap-4 mb-4">
+              <Button
+                asChild
+                className="text-gray-900 font-medium px-6 sm:px-8 py-3 rounded-md transition-all duration-200 bg-[#3AF0F7] hover:bg-[#3AF0F7]/70 active:bg-[#3AF0F7]/10 text-sm sm:text-base inline-flex items-center gap-2"
+              >
+                <Link href="/login" prefetch={true}>
+                  <Sparkles className="h-4 w-4" />
+                  {t("pro.hero.tryFree")}
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="bg-transparent border-gray-400 text-gray-700 hover:bg-gray-50 px-8 py-3 rounded-md transition-all duration-200 text-sm sm:text-base inline-flex items-center gap-2"
+              >
+                <Link href="/login" prefetch={true}>
+                  <LogIn className="h-4 w-4" />
+                  {t("pro.hero.login")}
+                </Link>
+              </Button>
+            </div>
+          </RevealOnScroll>
+          <RevealOnScroll delayMs={110}>
+            <p className="mb-16 max-w-xl text-sm text-gray-600">
+              {t("pro.hero.demoHint")}
+            </p>
+          </RevealOnScroll>
+
+          <div
+            className="flex flex-col items-center mt-4 sm:mt-24 cursor-pointer hover:opacity-75"
+            onClick={handleScrollDown}
+          >
+            <div className="bg-black rounded-full p-2 mb-2">
+              <ChevronDown className="h-4 w-4 text-white" />
+            </div>
+            <span className="text-sm text-gray-600">
+              {t("pro.hero.scrollDown")}
+            </span>
+          </div>
+        </section>
+      </div>
+
+      {/* Product Section */}
+      <section
+        ref={productSectionRef}
+        className="flex flex-col items-center justify-center px-4 sm:px-8 py-10 sm:py-20 bg-transparent relative z-40"
+      >
+        <RevealOnScroll className="w-full flex justify-center">
+        <div className="bg-white rounded-2xl shadow-lg p-8 sm:p-12 max-w-full sm:max-w-md w-full text-center items-center">
+          <div className="mb-8 item-center text-center border-b border-gray-300 border-1">
+            <Image
+              src="/pro-logo.svg"
+              alt="Snuzz PRO"
+              width={160}
+              height={48}
+              className="h-10 sm:h-12 w-auto mx-auto mb-4 sm:mb-6"
+              loading="lazy"
+              draggable={false}
+            />
+
+            {/* <div className="text-gray-500 border-b border-gray-300 border-1 pb-6">
+              <p className="text-sm sm:text-base">
+                {t("pro.product.unleashPower")}
+              </p>
+              <p className="text-sm sm:text-base">
+                {t("pro.product.knowledge")}
+              </p>
+            </div> */}
+          </div>
+
+          <div className="space-y-4 mb-8 text-base sm:text-lg">
+            <div className="flex items-center space-x-4">
+              <Check className="h-4 sm:h-5 w-4 sm:w-5 text-green-600 flex-shrink-0" />
+              <span className="text-md sm:text-base text-gray-800">
+                {t("pro.product.knowledgeHours")}
+              </span>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Check className="h-4 sm:h-5 w-4 sm:w-5 text-green-600 flex-shrink-0" />
+              <span className="text-md sm:text-base text-gray-800">
+                {t("pro.product.knowRisks")}
+              </span>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Check className="h-4 sm:h-5 w-4 sm:w-5 text-green-600 flex-shrink-0" />
+              <span className="text-md sm:text-base text-gray-800">
+                {t("pro.product.avoidAddiction")}
+              </span>
+            </div>
+            <div className="flex items-center space-x-4">
+              <Check className="h-4 sm:h-5 w-4 sm:w-5 text-green-600 flex-shrink-0" />
+              <span className="text-md sm:text-base text-gray-800">
+                {t("pro.product.beHealthy")}
+              </span>
+            </div>
+          </div>
+
+          <div className="mb-8">
+            <div className="flex items-baseline justify-center mb-2">
+              <span className="text-3xl sm:text-5xl font-bold text-gray-900">
+                {t("pro.product.price")}
+              </span>
+              <span className="text-xs sm:text-base text-gray-500 ml-2">
+                {t("pro.product.pricePeriod")}
+              </span>
+            </div>
+          </div>
+
+          <Button
+            asChild
+            className="w-full bg-transparent border-2 py-2 sm:py-3 rounded-lg font-medium transition-all duration-300 text-xs sm:text-base inline-flex items-center justify-center gap-2"
+            style={{
+              borderColor: "#22d3ee",
+              color: "#22d3ee",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = "rgba(34, 211, 238, 0.1)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = "transparent";
+            }}
+          >
+            <Link href="/login" prefetch={true}>
+              <Sparkles className="h-4 w-4" />
+              {t("pro.product.tryFree")}
+            </Link>
+          </Button>
+
+          <div className="text-gray-500 pt-4">
+            <span className="text-sm">{t("pro.product.cancelAnytime")}</span>
+          </div>
+        </div>
+        </RevealOnScroll>
+      </section>
+    </div>
+  );
+}

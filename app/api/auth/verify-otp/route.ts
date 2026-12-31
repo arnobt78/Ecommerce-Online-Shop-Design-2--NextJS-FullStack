@@ -1,3 +1,5 @@
+// POST /api/auth/verify-otp
+// Compares the submitted code with User.otp, then clears the OTP on success.
 import { db } from "@/lib/db";
 
 export async function POST(req: Request) {

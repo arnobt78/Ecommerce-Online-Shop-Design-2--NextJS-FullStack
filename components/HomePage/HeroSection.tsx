@@ -2,6 +2,7 @@
 import Link from "next/link";
 import * as React from "react";
 import { useLanguage } from "@/context/LanguageContextNew";
+import { RevealOnScroll, RevealWords } from "@/components/RevealOnScroll";
 import Image from "next/image";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import { useDynamicStats } from "@/hooks/use-dynamic-stats";
@@ -47,6 +48,7 @@ export default function HeroSection() {
             width={1920}
             height={1080}
             className="w-full h-full object-cover bg-img-mobile"
+            preload
           />
         </div>
 
@@ -59,18 +61,21 @@ export default function HeroSection() {
             <div className="max-w-[800px] flex flex-col items-center sm:items-start">
               {/* Hero left content */}
               {/* Review badge */}
-              <div className="bg-white/20 rounded px-2 py-1.5 text-white text-sm sm:text-md text-center sm:text-left font-normal leading-none inline-block backdrop-blur-sm">
-                ★★★★★ {t("hero.rating")}
-              </div>
+              <RevealOnScroll>
+                <div className="bg-white/20 rounded px-2 py-1.5 text-white text-sm sm:text-md text-center sm:text-left font-normal leading-none inline-block backdrop-blur-sm">
+                  ★★★★★ {t("hero.rating")}
+                </div>
+              </RevealOnScroll>
 
               {/* Heading */}
               <h1 className="text-white text-3xl sm:text-6xl font-bold text-center sm:text-left">
-                {t("hero.title.line1")}
+                <RevealWords text={t("hero.title.line1")} />
                 <br />
-                {t("hero.title.line2")}
+                <RevealWords text={t("hero.title.line2")} />
               </h1>
 
               {/* Subtitle */}
+              <RevealOnScroll delayMs={50}>
               <div className="text-white text-base sm:text-xl font-normal leading-normal mb-4 sm:mb-8 text-center sm:text-left">
                 <div className="block sm:hidden">
                   {t("hero.subtitle.phone")}
@@ -83,9 +88,11 @@ export default function HeroSection() {
                   {t("hero.subtitle.line3")}
                 </div>
               </div>
+              </RevealOnScroll>
 
               {/* Buy now button */}
-              <Link href="/products">
+              <RevealOnScroll delayMs={90}>
+              <Link href="/products" prefetch={true}>
                 <button
                   className="relative w-full h-[51px] bg-[#42E5EE] rounded-[10px] flex items-center overflow-hidden mb-10 border-2 border-[#A4EDF8]"
                   type="button"
@@ -140,6 +147,7 @@ export default function HeroSection() {
                   }
                 `}</style>
               </Link>
+              </RevealOnScroll>
 
               {/* Desktop Stats row */}
               <div className="hidden sm:flex flex-row items-center justify-center mt-2">
@@ -280,18 +288,18 @@ export default function HeroSection() {
       {/* Feature cards section overlapping hero background */}
       <div className="w-full flex justify-center mt-[-420px] sm:mt-[-100px] relative z-20">
         <div className="max-w-7xl w-full flex justify-center items-end relative">
-          <div className="absolute left-0 bottom-0 -mb-[80px] sm:mb-0">
+          <div className="hero-pouch-left absolute left-0 bottom-0 -mb-[80px] sm:mb-0">
             <Image
               src="/hero-section-img/pouch-left.webp"
               alt="Snus pouch left"
-              width={100}
-              height={100}
-              className="w-[110px] sm:w-[100px] h-[180px] sm:h-[180px] pointer-events-none"
+              width={107}
+              height={222}
+              className="h-[180px] w-auto pointer-events-none"
             />
           </div>
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-16 bg-transparent pointer-events-auto">
             {/* SVG 1: Best Price on Market */}
-            <div className="flex flex-col items-center justify-between text-center flex-1 bg-white rounded-[10px] shadow-2xl p-4 min-h-[120px] border-2 border-gray-200">
+            <div className="hero-feature-card flex flex-col items-center justify-between text-center flex-1 bg-white rounded-[10px] shadow-2xl p-4 min-h-[120px] border-2 border-gray-200">
               <div className="flex items-center justify-center w-full flex-1">
                 <svg
                   width="145"
@@ -323,7 +331,7 @@ export default function HeroSection() {
               </div>
             </div>
             {/* SVG 2: Free Shipping in EU */}
-            <div className="flex flex-col items-center justify-between text-center flex-1 bg-white rounded-[10px] shadow-2xl p-4 min-h-[120px] border-2 border-gray-200">
+            <div className="hero-feature-card flex flex-col items-center justify-between text-center flex-1 bg-white rounded-[10px] shadow-2xl p-4 min-h-[120px] border-2 border-gray-200">
               <div className="flex items-center justify-center w-full flex-1">
                 <svg
                   width="145"
@@ -377,7 +385,7 @@ export default function HeroSection() {
               </div>
             </div>
             {/* SVG 3: Exclusive Brands */}
-            <div className="flex flex-col items-center justify-between text-center flex-1 bg-white rounded-[10px] shadow-2xl p-4 min-h-[120px] border-2 border-gray-200">
+            <div className="hero-feature-card flex flex-col items-center justify-between text-center flex-1 bg-white rounded-[10px] shadow-2xl p-4 min-h-[120px] border-2 border-gray-200">
               <div className="flex items-center justify-center w-full flex-1">
                 <svg
                   width="145"
@@ -419,13 +427,13 @@ export default function HeroSection() {
               </div>
             </div>
           </div>
-          <div className="absolute right-0 bottom-0 mb-[480px] sm:mb-[-80px]">
+          <div className="hero-pouch-right absolute right-0 bottom-0 mb-[480px] sm:mb-[-80px]">
             <Image
               src="/hero-section-img/pouch-right.webp"
               alt="Snus pouch right"
-              width={100}
-              height={100}
-              className="w-[120px] sm:w-[200px] h-[180px] sm:h-[220px] pointer-events-none"
+              width={197}
+              height={308}
+              className="h-[180px] sm:h-[220px] w-auto pointer-events-none"
             />
           </div>
         </div>

@@ -60,7 +60,7 @@ export function FilterDropDown({
   });
 
   return (
-    <div className="relative w-full sm:w-auto">
+    <div className={`relative w-full sm:w-auto ${open ? "z-[120]" : "z-10"}`}>
       <button
         className="flex flex-col items-start w-full px-4 py-2 sm:px-5 sm:py-3 bg-[#ffffff] border-0 rounded-[12px] shadow-none hover:bg-[#D2F3F7] focus:outline-none min-h-[56px] sm:min-h-[72px]"
         onClick={() => setOpen((prev) => !prev)}
@@ -96,7 +96,7 @@ export function FilterDropDown({
 
       {/* Dropdown menu */}
       {open && (
-        <div className="absolute left-0 z-[100] w-full mt-2 bg-white border-0 rounded-[16px] shadow-[0_8px_40px_0_rgba(0,0,0,0.18)] max-h-[320px] overflow-y-auto py-2 min-w-auto sm:min-w-auto flex flex-col">
+        <div className="absolute left-0 z-[120] w-full mt-2 bg-white border-0 rounded-[16px] shadow-[0_8px_40px_0_rgba(0,0,0,0.18)] max-h-[320px] overflow-y-auto py-2 min-w-auto sm:min-w-auto flex flex-col">
           <div className="flex-1 overflow-y-auto">
             {sortedOptions.map((option) => {
               const isDisabled = disabledOptions.includes(option);

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 // ProductGridEmpty component
 const ProductGridEmpty: React.FC = () => {
   const { t } = useLanguage();
@@ -19,24 +19,45 @@ import { SingleProductCard } from "./SingleProductCard";
 interface ListProductCardItemProps {
   product: any;
   idx: number;
+  columns: number;
+  revealed: boolean;
   handleAddToCart: (product: any) => void;
-  onCardClick: () => void;
 }
 function ListProductCardItem({
   product,
   idx,
+  columns,
+  revealed,
   handleAddToCart,
-  onCardClick,
 }: ListProductCardItemProps) {
+  const href = product.slug ? `/product-detail/${product.slug}` : "/products";
+  const col = idx % columns;
+  const row = Math.floor(idx / columns);
+
   return (
-    <SingleProductCard
-      {...product}
-      addToCart={(e) => {
-        if (e && e.stopPropagation) e.stopPropagation();
-        handleAddToCart(product);
+    <div
+      className={`w-full product-card-stagger ${revealed ? "is-playing" : ""}`}
+      style={{
+        ["--stagger-i" as string]: row * columns + col,
+        animationDelay: `${row * 140 + col * 90}ms`,
       }}
-      onCardClick={onCardClick}
-    />
+    >
+      <Link
+        href={href}
+        prefetch={true}
+        className="block w-full"
+        aria-label={`View details for ${product.productName || product.name || "product"}`}
+      >
+        <SingleProductCard
+          {...product}
+          addToCart={(e) => {
+            if (e && e.stopPropagation) e.stopPropagation();
+            if (e && e.preventDefault) e.preventDefault();
+            handleAddToCart(product);
+          }}
+        />
+      </Link>
+    </div>
   );
 }
 
@@ -44,29 +65,84 @@ function ListProductCardItem({
 interface ProductGridProps {
   products: any[];
   handleAddToCart: (product: any) => void;
-  onCardClick: (product: any, idx: number) => void;
 }
+
+function useGridColumns() {
+  const [columns, setColumns] = React.useState(5);
+
+  React.useEffect(() => {
+    const update = () => {
+      const width = window.innerWidth;
+      setColumns(width >= 1024 ? 5 : width >= 768 ? 4 : width >= 640 ? 3 : 2);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  return columns;
+}
+
 const ProductGrid: React.FC<ProductGridProps> = ({
   products,
   handleAddToCart,
-  onCardClick,
-}) => (
-  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-2 gap-y-2 sm:gap-x-4 sm:gap-y-4 justify-items-center w-full max-w-7xl pt-4 sm:pt-4">
-    {products.length > 0 ? (
-      products.map((product, idx) => (
-        <ListProductCardItem
-          key={product.id || idx}
-          product={product}
-          idx={idx}
-          handleAddToCart={handleAddToCart}
-          onCardClick={() => onCardClick(product, idx)}
-        />
-      ))
-    ) : (
-      <ProductGridEmpty />
-    )}
-  </div>
-);
+}) => {
+  const columns = useGridColumns();
+  const gridRef = React.useRef<HTMLDivElement | null>(null);
+  const [revealed, setRevealed] = React.useState(false);
+  const productKey = products
+    .map((product) => product.slug || product.id || product.productName)
+    .join("|");
+
+  React.useEffect(() => {
+    setRevealed(false);
+    const node = gridRef.current;
+    if (!node) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reduceMotion) {
+      setRevealed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [productKey]);
+
+  return (
+    <div
+      ref={gridRef}
+      className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-2 gap-y-2 sm:gap-x-4 sm:gap-y-4 justify-items-center w-full max-w-7xl pt-4 sm:pt-4 overflow-visible"
+    >
+      {products.length > 0 ? (
+        products.map((product, idx) => (
+          <ListProductCardItem
+            key={product.id || idx}
+            product={product}
+            idx={idx}
+            columns={columns}
+            revealed={revealed}
+            handleAddToCart={handleAddToCart}
+          />
+        ))
+      ) : (
+        <ProductGridEmpty />
+      )}
+    </div>
+  );
+};
 import { useProductPagination } from "./useProductPagination";
 import { Pagination } from "../Pagination/Pagination";
 import { useCart } from "@/context/CartContext";
@@ -79,10 +155,8 @@ interface ListProductCardProps {
 
 export const ListProductCard: React.FC<ListProductCardProps> = ({
   products,
-  addToCart,
+  addToCart: addToCartProp,
 }) => {
-  const { isHydrated } = useLanguage();
-
   // Use products as-is, do not re-sort. Parent controls sort order.
 
   // Always show 40 products per page on all screen sizes
@@ -97,7 +171,7 @@ export const ListProductCard: React.FC<ListProductCardProps> = ({
   React.useEffect(() => {
     setPage(1);
   }, [products, setPage]);
-  const { setCartItems } = useCart();
+  const { addToCart } = useCart();
   // Use the provided addToCart or fallback to global context
   // Helper to parse price string (e.g., "€ 3,60") to number (3.60)
   function parsePrice(price: any) {
@@ -121,29 +195,10 @@ export const ListProductCard: React.FC<ListProductCardProps> = ({
 
   // ...existing code...
   const handleAddToCart =
-    addToCart ||
+    addToCartProp ||
     ((product: any) => {
-      setCartItems((prev: any[]) => {
-        const existingItem = prev.find((item) => item.slug === product.slug);
-        if (existingItem) {
-          return prev.map((item) =>
-            item.slug === product.slug
-              ? { ...item, quantity: item.quantity + 1 }
-              : item
-          );
-        } else {
-          return [
-            ...prev,
-            {
-              ...product,
-              quantity: 1,
-            },
-          ];
-        }
-      });
+      addToCart(product, 1);
     });
-
-  const router = useRouter();
 
   // Scroll to top of page when pagination changes
   React.useEffect(() => {
@@ -152,18 +207,7 @@ export const ListProductCard: React.FC<ListProductCardProps> = ({
 
   return (
     <div className="flex flex-col items-center w-full">
-      <ProductGrid
-        products={paginated}
-        handleAddToCart={handleAddToCart}
-        onCardClick={(product, idx) => {
-          if (product.slug) {
-            router.push(`/product-detail/${product.slug}`);
-          } else {
-            // fallback: if no slug, do nothing or show error (should not happen if data is correct)
-            // Optionally, you can show a toast or alert here
-          }
-        }}
-      />
+      <ProductGrid products={paginated} handleAddToCart={handleAddToCart} />
       {totalPages > 1 && (
         <Pagination
           currentPage={page}

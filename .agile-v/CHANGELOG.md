@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-31 — C1 storefront UI, navbar, and documentation
+
+- Added route shells and product-card skeletons, cart toasts, looping reels, and homepage navbar color sync.
+- Rewrote the educational README, added `.env.example`, and linked `SECURITY.md`.
+- Completed `/verify-deep` and `/review-security` with warnings. Demo auth and checkout limits remain.
+
 ## 2026-12-31 — C1 catalog upgrade and stack modernization
 
 - Replaced the remote 375-product catalog with 30 local-image products.

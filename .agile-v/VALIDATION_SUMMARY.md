@@ -2,6 +2,20 @@
 
 ## Scope
 
+Storefront UI shells, cart toasts, reels, navbar hero-color sync, educational README, and `SECURITY.md` on `preview-branch`. Earlier catalog localization and stack upgrade evidence remains below. Runtime for the latest security review: Node `v26.15.1`. Independent security review executed on 2026-12-31.
+
+## Latest storefront follow-up
+
+| ID | Check | Result | Notes |
+|---|---|---|---|
+| VAL-0025 | `npm run lint` | PASS | `/verify-deep` after navbar fix: exit 0 |
+| VAL-0026 | `npx tsc --noEmit` | PASS | `/verify-deep` after navbar fix: exit 0 |
+| VAL-0027 | `npm run build` | PASS | `/verify-deep` after navbar fix: exit 0; `ignoreBuildErrors` still enabled |
+| VAL-0028 | Browser A–Z | PASS WITH WARNINGS | Routes, cart, checkout, login, dashboard, language, navbar hero colors |
+| VAL-0029 | `/review-security` | PASS WITH WARNINGS | Independent review `c3c38acd-1653-4917-8b76-2a54747fac4c`. Demo OTP/dashboard/contact/API abuse remain. `npm audit` 0. Next.js 16.5.3 patched for 15 Dec 2026 advisories. Node 26.15.1 patched for CVE-2026-143945 |
+
+## Earlier catalog and upgrade evidence
+
 Catalog localization, Next/React/Tailwind upgrade, Node 26 engines, and non-invasive guardrails on `preview-branch`. Working tree uncommitted at verification time. Runtime: Node `v26.15.1`. Independent verification and security review executed in this cycle.
 
 ## Evidence

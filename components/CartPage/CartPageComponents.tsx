@@ -12,7 +12,9 @@ import {
   Truck,
   Clock,
   Package,
+  Tag,
 } from "lucide-react";
+import { RevealOnScroll, RevealWords } from "@/components/RevealOnScroll";
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
@@ -31,11 +33,12 @@ const CartPageComponents = () => {
   const { t } = useLanguage();
   const {
     cartItems,
-    setCartItems,
     cartOpen,
     setCartOpen,
     appliedPromo,
     setAppliedPromo,
+    updateQuantity,
+    removeFromCart,
   } = useCart();
   const [promoCode, setPromoCode] = useState("");
 
@@ -60,23 +63,6 @@ const CartPageComponents = () => {
       setPromoErrorKey(null); // Clear any errors when promo is cleared
     }
   }, [appliedPromo, hasAppliedPromo, isInitialized]);
-
-  // Use slug as id for cart operations
-  const updateQuantity = (slug: string, newQuantity: number) => {
-    if (newQuantity === 0) {
-      setCartItems((prev) => prev.filter((item) => item.slug !== slug));
-    } else {
-      setCartItems((prev) =>
-        prev.map((item) =>
-          item.slug === slug ? { ...item, quantity: newQuantity } : item
-        )
-      );
-    }
-  };
-
-  const removeFromCart = (slug: string) => {
-    setCartItems((prev) => prev.filter((item) => item.slug !== slug));
-  };
 
   const applyPromoCode = () => {
     const trimmedCode = promoCode.trim().toLowerCase();
@@ -170,10 +156,11 @@ const CartPageComponents = () => {
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl sm:text-4xl font-semibold text-gray-900 tracking-tight">
-            {t("cartPage.title")}
+            <RevealWords text={t("cartPage.title")} />
           </h1>
         </div>
 
+        <RevealOnScroll>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Cart Items */}
           <div className="lg:col-span-7">
@@ -186,7 +173,13 @@ const CartPageComponents = () => {
                         <div className="flex items-start space-x-2 sm:space-x-6">
                           {/* Product Image */}
                           <div className="relative">
-                            <div className="w-24 h-24 bg-gradient-to-br from-[#8cedf8]/30 via-white to-[#3AF0F7]/20 rounded-2xl flex items-center justify-center shadow-lg border border-gray-100 group-hover:shadow-xl transition-all duration-300 overflow-hidden">
+                            <div
+                              className="cart-image-frame can-image-glow w-24 h-24 bg-gradient-to-br from-[#8cedf8]/30 via-white to-[#3AF0F7]/20 rounded-2xl flex items-center justify-center shadow-lg border border-gray-100 group-hover:shadow-xl transition-all duration-300 overflow-hidden"
+                              style={{
+                                ["--glow-color" as string]:
+                                  item.glowColor || "#3AF0F7",
+                              }}
+                            >
                               {/* Robust image logic: show image if valid URL, else fallback */}
                               {typeof item.productImage === "string" &&
                               item.productImage.length > 0 ? (
@@ -201,7 +194,7 @@ const CartPageComponents = () => {
                                   alt={item.productName}
                                   width={96}
                                   height={96}
-                                  className="object-contain w-full h-full"
+                                  className="object-contain w-full h-full cart-image-zoom"
                                   style={{
                                     maxWidth: "100%",
                                     maxHeight: "100%",
@@ -454,7 +447,10 @@ const CartPageComponents = () => {
                       type="button"
                       disabled={!promoCode}
                     >
-                      {t("cartPage.apply")}
+                      <span className="inline-flex items-center gap-2">
+                        <Tag className="h-4 w-4" />
+                        {t("cartPage.apply")}
+                      </span>
                     </button>
                   </div>
                   {promoErrorKey && (
@@ -486,6 +482,7 @@ const CartPageComponents = () => {
             </div>
           </div>
         </div>
+        </RevealOnScroll>
       </div>
     </div>
   );

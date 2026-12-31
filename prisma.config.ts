@@ -1,3 +1,4 @@
+// Prisma 8 config. Loads DATABASE_URL from .env and emits the contract into lib/prisma.
 import "dotenv/config";
 import { definePrismaConfig } from "prisma/config";
 import {

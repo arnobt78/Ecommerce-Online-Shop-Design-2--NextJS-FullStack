@@ -1,3 +1,5 @@
+// POST /api/auth/send-otp
+// Creates or finds a User, stores a 6-digit OTP, and emails it through SMTP.
 import nodemailer from "nodemailer";
 import { db } from "@/lib/db";
 

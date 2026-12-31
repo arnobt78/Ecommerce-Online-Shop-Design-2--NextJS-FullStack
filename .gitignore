@@ -19,8 +19,9 @@ yarn-error.log*
 
 # env files
 .env
+.env.*
 .env.local
-.env.example
+!.env.example
 
 # vercel
 .vercel
@@ -42,6 +43,10 @@ unused-deps.json
 prisma/migrations
 
 .cursorignore
+
+# local VPS / Coolify runbooks
+HETZNER_VPS_MIGRATION_GUIDE.md
+HETZNER_VPS_MIGRATION_GUIDE_1.md
 
 # documentation
 DOCUMENTATION_INDEX.md

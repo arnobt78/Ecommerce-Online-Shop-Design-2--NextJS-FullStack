@@ -1,20 +1,16 @@
-"use client";
+// Home route stays a server component so metadata can be exported.
+// Interactive storefront sections live in HomeClient.
+import type { Metadata } from "next";
+import HomeClient from "@/components/HomePage/HomeClient";
+import { createPageMetadata } from "@/lib/seo";
 
-import HeroSection from "@/components/HomePage/HeroSection";
-import ProductsSection from "@/components/HomePage/ProductsSection";
-import ReviewSection from "@/components/Review/ReviewCardSection";
-// import AnimationsAndStyles from "@/components/HomePage/AnimationsAndStyles";
-import { PageCache, usePagePreload } from "@/components/PageCache";
+export const metadata: Metadata = createPageMetadata({
+  title: "Home",
+  description:
+    "Discover Snuzz Pro, a demo nicotine pouch storefront with featured products, reviews, and multi-language shopping.",
+  path: "/",
+});
 
 export default function Home() {
-  const { preloadAllData } = usePagePreload();
-
-  return (
-    <PageCache pageKey="home" preloadData={preloadAllData}>
-      <HeroSection />
-      <ProductsSection />
-      <ReviewSection />
-      {/* <AnimationsAndStyles /> */}
-    </PageCache>
-  );
+  return <HomeClient />;
 }

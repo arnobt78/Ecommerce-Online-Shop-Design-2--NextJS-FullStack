@@ -1,3 +1,4 @@
+// i18next setup for en/pl/de/cs. Components read strings through LanguageContext.
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
@@ -28,7 +29,7 @@ i18n.use(initReactI18next).init({
   },
   lng: getInitialLanguageForI18n(), // Use detected language (cookie/localStorage/browser)
   fallbackLng: "en",
-  debug: process.env.NODE_ENV === "development",
+  debug: false,
 
   interpolation: {
     escapeValue: false, // React already does escaping

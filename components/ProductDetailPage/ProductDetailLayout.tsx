@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { useProductContext } from "@/context/ProductContext";
 import { useLanguage } from "@/context/LanguageContextNew";
 import Image from "next/image";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 // --- Inlined: ProductPosterCard ---
 interface ProductPosterCardProps {
@@ -286,7 +287,7 @@ import { ProductCardReelSection } from "./ProductCardReelSection";
 import { getRelatedProducts } from "./ProductCardReelServer";
 import ReviewSection from "@/components/Review/ReviewCardSection";
 
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { products } from "@/scripts/data/products";
 import { useCart } from "@/context/CartContext";
 
@@ -303,23 +304,18 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
 }) => {
   const { t } = useLanguage();
   const router = useRouter();
-  const { setCartItems } = useCart();
-  const searchParams = useSearchParams();
+  const { addToCart } = useCart();
   const { sharedProduct } = useProductContext();
   const [quantity, setQuantity] = useState(1);
   let product: any = undefined;
-  let idx = 0;
+  const idx = 0;
   try {
-    // Defensive: Use context, prop, or fallback
-    if (searchParams) {
-      idx = Number(searchParams.get("idx")) || 0;
-    }
     product = sharedProduct || propProduct;
     if (!product && slug) {
       product = products.find((p: any) => p.slug === slug);
     }
     if (!product && typeof products !== "undefined") {
-      product = products[idx] || products[0];
+      product = products[0];
     }
   } catch (err) {
     // Defensive: log error
@@ -346,35 +342,7 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
 
   // Buy Now handler: Add item to cart and redirect to checkout
   const handleBuyNow = () => {
-    // Add the product to cart
-    setCartItems((prev: any[]) => {
-      const existingItem = prev.find((item) => item.slug === product.slug);
-      if (existingItem) {
-        // If item already exists, update quantity
-        return prev.map((item) =>
-          item.slug === product.slug
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      } else {
-        // If item doesn't exist, add it
-        return [
-          ...prev,
-          {
-            productName: product.productName,
-            productImage: product.productImage,
-            brand: product.brand,
-            slug: product.slug,
-            stockStatus: product.stockStatus,
-            salePrice: product.salePrice || "",
-            originalPrice: product.originalPrice || "",
-            quantity: quantity,
-          },
-        ];
-      }
-    });
-
-    // Navigate to checkout page
+    addToCart(product, quantity);
     router.push("/checkout");
   };
   return (
@@ -382,16 +350,19 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
       {/* Main Content */}
       <div className="w-full max-w-7xl bg-white flex flex-col lg:flex-row gap-12 mx-auto px-2 sm:px-0">
         {/* Left: Product Card and Description (on desktop), only Product Poster Card on mobile */}
-        <div className="flex flex-col gap-8 w-full bg-white lg:w-[687px]">
+        <RevealOnScroll className="flex flex-col gap-8 w-full bg-white lg:w-[687px]">
           <ProductPosterCard product={product} />
           {/* Description Section with SVG background (hidden on mobile, shown on desktop) */}
           <ProductDetailDescriptionSection
             product={product}
             className="hidden sm:block"
           />
-        </div>
+        </RevealOnScroll>
         {/* Right: Purchase Section with SVG background - fixed on large screens */}
-        <div className="flex-1 flex flex-col items-start min-w-full sm:min-w-[350px] max-w-full sm:max-w-[687px] mx-auto px-0 sm:px-0">
+        <RevealOnScroll
+          delayMs={60}
+          className="flex-1 flex flex-col items-start min-w-full sm:min-w-[350px] max-w-full sm:max-w-[687px] mx-auto px-0 sm:px-0"
+        >
           <div className="relative w-full bg-white overflow-visible lg:sticky lg:top-0">
             <div className="relative z-10 w-full">
               {/* Defensive: Only render if product fields exist */}
@@ -424,22 +395,22 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
             product={product}
             className="block sm:hidden w-full"
           />
-        </div>
+        </RevealOnScroll>
       </div>
       {/* Product Card Reel - Centered on desktop */}
-      <div className="mt-8 sm:mt-16 w-full">
+      <RevealOnScroll delayMs={90} className="mt-8 sm:mt-16 w-full">
         <h2 className="text-2xl sm:text-3xl font-semibold text-gray-900 text-center">
           {t("productDetail.youMayAlsoLike")}
         </h2>
         <div className="w-full flex justify-center items-center">
           <ProductCardReelSection products={relatedProducts} />
         </div>
-      </div>
+      </RevealOnScroll>
 
       {/* Reviews Section */}
-      <div className="mt-0 sm:mt-8 w-full">
+      <RevealOnScroll delayMs={120} className="mt-0 sm:mt-8 w-full">
         <ReviewSection />
-      </div>
+      </RevealOnScroll>
     </div>
   );
 };

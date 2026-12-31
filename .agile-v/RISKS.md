@@ -12,10 +12,11 @@ Recorded from Cycle 1 repository analysis. These are findings, not approved work
 | RISK-0006 | Moderate | Mobile checkout total applies a hardcoded 10% discount; cart totals use promo `SAVE30` instead. | `app/checkout/page.tsx`, `components/CartPage/CartPageComponents.tsx` | REQ-0002, REQ-0003 |
 | RISK-0007 | Moderate | Contact email HTML interpolates user-supplied fields. Server validation is presence-only. | `app/api/contact/route.ts` | REQ-0007 |
 | RISK-0008 | Moderate | Lint script exists, but there are still no automated tests or typecheck scripts. Build ignores TypeScript errors. | `package.json`, `next.config.mjs` | all baseline REQs |
-| RISK-0009 | Moderate | `.env.example` documents only `DATABASE_URL` and is listed in `.gitignore`. Runtime also needs SMTP variables. | `.env.example`, `.gitignore`, `README.md` | REQ-0004, REQ-0007 |
+| RISK-0009 | Low | `.env.example` now documents `DATABASE_URL` and SMTP placeholders and is no longer ignored. Real `.env` files remain ignored. | `.env.example`, `.gitignore`, `README.md` | REQ-0004, REQ-0007 |
 | RISK-0010 | Low | Unused or stale artifacts: `lib/translations_old.ts`, `styles/globals.css`, unused `data/products.ts`. | import search; `app/layout.tsx` | REQ-0001, REQ-0006 |
 | RISK-0011 | Low | Pre-hydration language script in `app/layout.tsx` still allows `ru`; supported locales are `en`, `pl`, `de`, `cs`. | `app/layout.tsx`, `proxy.ts` | REQ-0006 |
 | RISK-0012 | Low | `docs/PROJECT_ENGINEERING_PLAYBOOK.md` section 0 still describes `github-growth-bot`. | `docs/PROJECT_ENGINEERING_PLAYBOOK.md` | n/a |
 | RISK-0013 | Low | Lockfile is present and local install/build verification was reused in this cycle. | `package-lock.json`, validation evidence | all baseline REQs |
 | RISK-0014 | Low | Persistent development branch `preview-branch` exists. Default branch remains `main`. | `git branch -a` | n/a |
-| RISK-0015 | Moderate | `engines.node` `26.x` can override the Vercel dashboard Node `22.x` setting on the next deploy. Local and Vercel managed Node 26.15.1 include the JSON.parse patch. | `package.json`, Vercel project settings, Vercel CVE-2026-143945 bulletin | n/a |
+| RISK-0015 | Moderate | Vercel project Node is now `26.x`. Managed Vercel Node 26 was patched to 26.15.1 for CVE-2026-143945. Self-hosted Node 26 still needs `>=26.15.1`. | `package.json`, Vercel project settings, Vercel CVE-2026-143945 bulletin | n/a |
+| RISK-0016 | High | Contact mail still interpolates user fields into HTML and auto-replies to the submitted address. Public OTP and contact APIs have no rate limit. | `app/api/contact/route.ts`, `app/api/auth/send-otp/route.ts` | REQ-0004, REQ-0007 |

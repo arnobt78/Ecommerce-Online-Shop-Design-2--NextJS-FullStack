@@ -1,5 +1,6 @@
 "use client";
 
+// Supplies t() and the active language to client components.
 import React, {
   createContext,
   useContext,

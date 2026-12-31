@@ -1,4 +1,5 @@
 "use client";
+// Holds the product currently shown on the detail page.
 import React, { createContext, useContext, useState } from "react";
 
 export type SharedProduct = any;

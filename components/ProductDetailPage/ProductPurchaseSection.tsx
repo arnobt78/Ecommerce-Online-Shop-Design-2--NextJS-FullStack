@@ -1,4 +1,5 @@
 import React from "react";
+import { ShoppingBag, Zap } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContextNew";
 
@@ -79,13 +80,19 @@ const ProductPurchaseActions: React.FC<ProductPurchaseActionsProps> = ({
         className="flex-1 bg-[#8EF7FB] rounded-[3.3px] py-3 text-[19px] font-medium text-gray-900 hover:bg-[#6ee7f7] transition transform duration-300 cursor-pointer active:bg-[#8EF7FB]"
         onClick={onBuyNow}
       >
-        {t("productDetail.buyNow")}
+        <span className="inline-flex items-center justify-center gap-2">
+          <Zap className="h-5 w-5" />
+          {t("productDetail.buyNow")}
+        </span>
       </button>
       <button
         className="flex-1 border-2 border-[#8EF7FB] bg-white rounded-[3.3px] py-3 text-[19px] font-medium text-gray-900 hover:bg-[#e0f7fa] transition transform duration-300 cursor-pointer active:bg-[#8EF7FB]"
         onClick={onAddToCart}
       >
-        {t("productDetail.addToCart")}
+        <span className="inline-flex items-center justify-center gap-2">
+          <ShoppingBag className="h-5 w-5" />
+          {t("productDetail.addToCart")}
+        </span>
       </button>
     </div>
   );
@@ -298,7 +305,7 @@ export const ProductPurchaseSection: React.FC<ProductPurchaseSectionProps> = ({
   onBuyNow,
   onAddToCart,
 }) => {
-  const { setCartItems, setCartOpen } = useCart();
+  const { addToCart, setCartOpen } = useCart();
 
   // Helper to parse price string (e.g., "€ 3,60") to number (3.60)
   function parsePrice(price: any) {
@@ -313,30 +320,18 @@ export const ProductPurchaseSection: React.FC<ProductPurchaseSectionProps> = ({
 
   // Add to cart handler
   const handleAddToCart = () => {
-    setCartItems((prev: any[]) => {
-      const existingItem = prev.find((item) => item.slug === slug);
-      if (existingItem) {
-        return prev.map((item) =>
-          item.slug === slug
-            ? { ...item, quantity: item.quantity + quantity }
-            : item
-        );
-      } else {
-        return [
-          ...prev,
-          {
-            productName,
-            productImage,
-            brand,
-            slug,
-            stockStatus,
-            salePrice,
-            originalPrice,
-            quantity,
-          },
-        ];
-      }
-    });
+    addToCart(
+      {
+        slug,
+        productName,
+        productImage,
+        brand,
+        stockStatus,
+        salePrice,
+        originalPrice,
+      },
+      quantity
+    );
     setCartOpen(true);
     if (onAddToCart) onAddToCart();
   };

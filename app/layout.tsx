@@ -1,3 +1,5 @@
+// Root layout: loads global CSS, providers, and storefront metadata.
+// Language is resolved on the server from the request header set by proxy.ts.
 import type { Metadata } from "next";
 import "./globals.css";
 import { CartProvider } from "../context/CartContext";
@@ -8,8 +10,10 @@ import { StaticDataPreloader } from "@/components/StaticDataPreloader";
 import { I18nProvider } from "@/components/I18nProvider";
 import { Analytics } from "@vercel/analytics/react";
 import { headers } from "next/headers";
+import { CartToaster } from "@/components/CartToaster";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://snuzz-pro.vercel.app"),
   title: {
     default: "Snuzz Pro - Premium Nicotine Pouches & Snus Online Store",
     template: "%s | Snuzz Pro",
@@ -38,10 +42,44 @@ export const metadata: Metadata = {
     "nicotine pouches Europe",
     "snus delivery",
     "online nicotine shop",
+    "Snuzz Pro",
+    "Next.js ecommerce",
   ],
-  authors: [{ name: "Snuzz Pro Team" }],
-  creator: "Snuzz Pro",
+  authors: [
+    { name: "Snuzz Pro Team" },
+    {
+      name: "Arnob Mahmud",
+      url: "https://www.arnobmahmud.com",
+    },
+  ],
+  creator: "Arnob Mahmud",
   publisher: "Snuzz Pro",
+  applicationName: "Snuzz Pro",
+  category: "ecommerce",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/logo-black.svg",
+  },
+  openGraph: {
+    title: "Snuzz Pro - Premium Nicotine Pouches & Snus Online Store",
+    description:
+      "Never run out of snus again! Shop premium nicotine pouches from top brands like Klint, Velo, Loop, and Zyn.",
+    url: "https://snuzz-pro.vercel.app",
+    siteName: "Snuzz Pro",
+    type: "website",
+    images: [{ url: "/logo-black.svg", alt: "Snuzz Pro" }],
+  },
+  twitter: {
+    card: "summary",
+    title: "Snuzz Pro - Premium Nicotine Pouches & Snus Online Store",
+    description:
+      "Demo nicotine pouch storefront with cart, OTP login, i18n, and an educational dashboard.",
+    images: ["/logo-black.svg"],
+  },
+  other: {
+    "contact:email": "contact@arnobmahmud.com",
+  },
 };
 
 export default async function RootLayout({
@@ -217,6 +255,7 @@ export default async function RootLayout({
                 <LayoutWithConditionalNavbar>
                   {children}
                 </LayoutWithConditionalNavbar>
+                <CartToaster />
               </CartProvider>
             </QueryProvider>
           </LanguageProvider>

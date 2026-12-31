@@ -9,6 +9,7 @@ import {
   FooterCopyright,
 } from "@/components/Footer/FooterComponents";
 import { useLanguage } from "@/context/LanguageContextNew";
+import { RevealOnScroll } from "@/components/RevealOnScroll";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -27,52 +28,64 @@ export default function Footer() {
     <footer className="max-w-7xl mx-auto bg-transparent text-gray-900 px-4 sm:px-0 py-4 sm:pb-8 sm:pt-12">
       <div className="w-full mx">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2 md:gap-4 lg:gap-8 pb-0 sm:pb-8 items-center space-y-2 sm:space-y-0">
-          <FooterLogoSocial />
-          <FooterSection
-            title={t("footer.shop.title")}
-            items={[
-              t("footer.shop.brands"),
-              t("footer.shop.flavours"),
-              t("footer.shop.strength"),
-              t("footer.shop.snuzzpro"),
-            ]}
-            open={!!openDropdowns.shop}
-            onToggle={() => toggleDropdown("shop")}
-            sectionKey="shop"
-          />
-          <FooterSection
-            title={t("footer.favorites.title")}
-            items={[
-              t("footer.favorites.zynAppleMint"),
-              t("footer.favorites.veloPeppermint"),
-              t("footer.favorites.killaGrape"),
-              t("footer.favorites.puffGrape"),
-            ]}
-            open={!!openDropdowns.favorites}
-            onToggle={() => toggleDropdown("favorites")}
-            sectionKey="favorites"
-          />
-          <FooterSection
-            title={t("footer.information.title")}
-            items={[
-              t("footer.information.terms"),
-              t("footer.information.privacy"),
-              t("footer.information.refund"),
-              t("footer.information.faq"),
-            ]}
-            open={!!openDropdowns.information}
-            onToggle={() => toggleDropdown("information")}
-            sectionKey="information"
-          />
-          <FooterContact
-            open={!!openDropdowns.contact}
-            onToggle={() => toggleDropdown("contact")}
-          />
+          <RevealOnScroll delayMs={0} className="relative z-40">
+            <FooterLogoSocial />
+          </RevealOnScroll>
+          <RevealOnScroll delayMs={50}>
+            <FooterSection
+              title={t("footer.shop.title")}
+              items={[
+                t("footer.shop.brands"),
+                t("footer.shop.flavours"),
+                t("footer.shop.strength"),
+                t("footer.shop.snuzzpro"),
+              ]}
+              open={!!openDropdowns.shop}
+              onToggle={() => toggleDropdown("shop")}
+              sectionKey="shop"
+            />
+          </RevealOnScroll>
+          <RevealOnScroll delayMs={100}>
+            <FooterSection
+              title={t("footer.favorites.title")}
+              items={[
+                t("footer.favorites.zynAppleMint"),
+                t("footer.favorites.veloPeppermint"),
+                t("footer.favorites.killaGrape"),
+                t("footer.favorites.puffGrape"),
+              ]}
+              open={!!openDropdowns.favorites}
+              onToggle={() => toggleDropdown("favorites")}
+              sectionKey="favorites"
+            />
+          </RevealOnScroll>
+          <RevealOnScroll delayMs={150}>
+            <FooterSection
+              title={t("footer.information.title")}
+              items={[
+                t("footer.information.terms"),
+                t("footer.information.privacy"),
+                t("footer.information.refund"),
+                t("footer.information.faq"),
+              ]}
+              open={!!openDropdowns.information}
+              onToggle={() => toggleDropdown("information")}
+              sectionKey="information"
+            />
+          </RevealOnScroll>
+          <RevealOnScroll delayMs={200}>
+            <FooterContact
+              open={!!openDropdowns.contact}
+              onToggle={() => toggleDropdown("contact")}
+            />
+          </RevealOnScroll>
         </div>
-        <div className="border-t border-gray-300 pt-4 sm:pt-8  flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
-          <FooterPayments />
-          <FooterCopyright />
-        </div>
+        <RevealOnScroll delayMs={80}>
+          <div className="border-t border-gray-300 pt-4 sm:pt-8  flex flex-col sm:flex-row justify-between items-center space-y-3 sm:space-y-0">
+            <FooterPayments />
+            <FooterCopyright />
+          </div>
+        </RevealOnScroll>
       </div>
     </footer>
   );

@@ -32,7 +32,7 @@ export function LanguageSelector() {
   };
 
   return (
-    <div className="relative">
+    <div className={`relative ${isOpen ? "z-[80]" : "z-10"}`}>
       <Button
         variant="ghost"
         size="sm"
@@ -52,12 +52,12 @@ export function LanguageSelector() {
         <>
           {/* Backdrop */}
           <div
-            className="fixed inset-0 z-40"
+            className="fixed inset-0 z-[70]"
             onClick={() => setIsOpen(false)}
           />
 
-          {/* Dropdown */}
-          <div className="absolute left-0 top-full sm:mt-1 bg-white border border-gray-200 rounded-lg shadow-lg z-50 min-w-[140px] overflow-hidden max-h-[60vh] overflow-y-auto">
+          {/* Dropdown opens upward so footer payment content cannot cover it. */}
+          <div className="absolute left-0 bottom-full mb-1 bg-white border border-gray-200 rounded-lg shadow-lg z-[80] min-w-[140px] overflow-hidden max-h-[60vh] overflow-y-auto">
             {languageOptions.map((option) => (
               <button
                 key={option.code}

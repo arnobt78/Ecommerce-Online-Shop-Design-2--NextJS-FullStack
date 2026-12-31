@@ -1,3 +1,5 @@
+// POST /api/contact
+// Validates the contact form and sends a support email plus an auto-reply.
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 

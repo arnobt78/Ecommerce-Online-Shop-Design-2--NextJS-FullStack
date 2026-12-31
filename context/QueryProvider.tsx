@@ -1,5 +1,6 @@
 "use client";
 
+// TanStack Query provider for static catalog and translation fetches.
 import React, { ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
