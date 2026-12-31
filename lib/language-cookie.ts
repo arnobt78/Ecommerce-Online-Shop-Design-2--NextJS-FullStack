@@ -16,6 +16,31 @@ export function setLanguageCookie(lang: string) {
   }
 }
 
+const SUPPORTED_LANGUAGES = ["en", "pl", "de", "cs"] as const;
+
+export function isSupportedLanguage(
+  value: string | null | undefined
+): value is (typeof SUPPORTED_LANGUAGES)[number] {
+  return !!value && (SUPPORTED_LANGUAGES as readonly string[]).includes(value);
+}
+
+export function resolveClientLanguage(
+  fallback?: string
+): (typeof SUPPORTED_LANGUAGES)[number] {
+  const cookieLang = getLanguageFromCookie();
+  if (isSupportedLanguage(cookieLang)) return cookieLang;
+
+  try {
+    const savedLanguage = localStorage.getItem("selectedLanguage");
+    if (isSupportedLanguage(savedLanguage)) return savedLanguage;
+  } catch {
+    // Ignore storage access errors and continue with fallback detection.
+  }
+
+  if (isSupportedLanguage(fallback)) return fallback;
+  return "en";
+}
+
 export function detectInitialLanguageSSR(): string {
   // SSR: try to get from cookie
   if (typeof window === "undefined" || typeof navigator === "undefined") {

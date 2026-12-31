@@ -172,12 +172,9 @@ const PaymentMethods = forwardRef<PaymentMethodsRef, PaymentMethodsProps>(
     const hiddenCount = cardIcons.length - visibleCount;
     const hiddenIcons = cardIcons.slice(visibleCount);
     const onSubmit = (data: FormData) => {
-      console.log("🔍 PaymentMethods onSubmit called with data:", data);
       if (onPaymentSubmit) {
-        console.log("🔍 Calling parent onPaymentSubmit");
         onPaymentSubmit(data);
       } else {
-        console.log("🔍 No parent onPaymentSubmit, using default alert");
         alert("Payment submitted: " + JSON.stringify(data));
       }
     };
@@ -285,10 +282,8 @@ const PaymentMethods = forwardRef<PaymentMethodsRef, PaymentMethodsProps>(
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                console.log("🔍 PaymentMethods form submitted");
                 // Always call the parent handler, regardless of validation
                 if (onPaymentSubmit) {
-                  console.log("🔍 Calling parent onPaymentSubmit directly");
                   const formData = getValues();
                   onPaymentSubmit(formData);
                 } else {
@@ -666,17 +661,12 @@ const PaymentMethods = forwardRef<PaymentMethodsRef, PaymentMethodsProps>(
         <button
           type="button"
           onClick={() => {
-            console.log("🔍 Pay Now button clicked");
             // Always call parent onPaymentSubmit to trigger unified validation
             // The parent will validate both forms and show all errors
             if (onPaymentSubmit) {
-              console.log("🔍 Calling parent onPaymentSubmit directly");
               const formData = getValues();
               onPaymentSubmit(formData);
             } else {
-              console.log(
-                "🔍 No parent onPaymentSubmit, using form validation"
-              );
               // Fallback: validate and submit normally
               handleSubmit(onSubmit)();
             }

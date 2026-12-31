@@ -1,7 +1,5 @@
-import { PrismaClient } from "@prisma/client";
 import nodemailer from "nodemailer";
-
-const prisma = new PrismaClient();
+import { db } from "@/lib/db";
 
 function generateOtp() {
   return Math.floor(100000 + Math.random() * 900000).toString();
@@ -17,14 +15,14 @@ export async function POST(req: Request) {
   }
 
   // Find or create user
-  let user = await prisma.user.findUnique({ where: { email } });
+  let user = await db.orm.public.User.where({ email }).first();
   if (!user) {
-    user = await prisma.user.create({ data: { email } });
+    user = await db.orm.public.User.create({ email });
   }
 
   // Generate OTP and save to DB
   const otp = generateOtp();
-  await prisma.user.update({ where: { email }, data: { otp } });
+  await db.orm.public.User.where({ email }).updateFirst({ otp });
 
   // Send OTP email
   const transporter = nodemailer.createTransport({

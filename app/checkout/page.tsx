@@ -35,7 +35,7 @@ export default function CheckoutPage() {
   // Calculate total for mobile order summary
   const getTotal = () => {
     return cartItems.reduce((total, item) => {
-      let priceStr =
+      const priceStr =
         typeof item.salePrice === "string" && item.salePrice.trim().length > 0
           ? item.salePrice
           : item.originalPrice;
@@ -51,32 +51,17 @@ export default function CheckoutPage() {
 
   // Unified validation handler
   const handlePaymentSubmit = async (paymentData: any) => {
-    console.log("🔍 Starting unified validation...");
-
     // Validate BOTH forms simultaneously to show all errors
-    console.log("📋 Validating CheckoutForm...");
     const deliveryValid = await checkoutFormRef.current?.triggerValidation();
-    console.log("📋 CheckoutForm validation result:", deliveryValid);
-
-    console.log("💳 Validating PaymentMethods...");
     const paymentValid = await paymentMethodsRef.current?.triggerValidation();
-    console.log("💳 PaymentMethods validation result:", paymentValid);
 
     // If either form is invalid, show errors and scroll to top
     if (!deliveryValid || !paymentValid) {
-      console.log(
-        "❌ Validation failed - delivery:",
-        deliveryValid,
-        "payment:",
-        paymentValid
-      );
-      console.log("📜 Scrolling to top to show all errors");
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
     // Both forms are valid, proceed with submission
-    console.log("✅ Both forms valid, proceeding with submission");
     const deliveryData = checkoutFormRef.current?.getData();
     const paymentFormData = paymentMethodsRef.current?.getData();
 
@@ -87,7 +72,6 @@ export default function CheckoutPage() {
     };
 
     // Submit to payment gateway / backend
-    console.log("Complete Checkout Data:", checkoutData);
     alert(
       "Order submitted successfully!\n\n" +
         "Delivery: " +

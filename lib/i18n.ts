@@ -39,9 +39,6 @@ i18n.use(initReactI18next).init({
     useSuspense: false, // Disable suspense for better SSR compatibility
   },
 
-  // Ensure immediate initialization
-  initImmediate: true,
-
   // Performance optimizations
   load: "languageOnly", // Only load language, not region
   cleanCode: true, // Clean language codes

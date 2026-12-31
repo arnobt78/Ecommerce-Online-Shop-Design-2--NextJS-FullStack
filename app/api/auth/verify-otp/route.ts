@@ -1,22 +1,20 @@
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { db } from "@/lib/db";
 
 export async function POST(req: Request) {
   const body = await req.json();
   const { email, otp } = body;
   if (!email || !otp) {
-    return new Response(JSON.stringify({ error: 'Email and OTP are required.' }), { status: 400 });
+    return new Response(JSON.stringify({ error: "Email and OTP are required." }), { status: 400 });
   }
 
   // Find user
-  const user = await prisma.user.findUnique({ where: { email } });
+  const user = await db.orm.public.User.where({ email }).first();
   if (!user || user.otp !== otp) {
-    return new Response(JSON.stringify({ error: 'Invalid OTP or email.' }), { status: 401 });
+    return new Response(JSON.stringify({ error: "Invalid OTP or email." }), { status: 401 });
   }
 
   // Clear OTP after successful login
-  await prisma.user.update({ where: { email }, data: { otp: null } });
+  await db.orm.public.User.where({ email }).updateFirst({ otp: null });
 
   // Optionally, update subscription status here if needed
 

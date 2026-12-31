@@ -50,7 +50,7 @@ export default function CheckoutSummery() {
   const getSubtotal = () =>
     cartItems.reduce((total, item) => {
       // Use salePrice if it is a non-empty string, otherwise fallback to originalPrice
-      let priceStr =
+      const priceStr =
         typeof item.salePrice === "string" && item.salePrice.trim().length > 0
           ? item.salePrice
           : item.originalPrice;
@@ -166,7 +166,7 @@ export default function CheckoutSummery() {
               <div className="font-normal text-base text-gray-900">
                 €{" "}
                 {(() => {
-                  let price =
+                  const price =
                     typeof item.salePrice === "string" &&
                     item.salePrice.trim().length > 0
                       ? item.salePrice

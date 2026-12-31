@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 // Supported languages
 const supportedLanguages = ["en", "pl", "de", "cs"];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   // Read language from cookie
   const cookieLang = request.cookies.get("selectedLanguage")?.value;
   let lang = "en";

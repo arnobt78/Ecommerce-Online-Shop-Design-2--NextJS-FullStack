@@ -44,7 +44,7 @@ export default function CartSidebarLayout() {
   const getTotalPrice = () => {
     return cartItems.reduce((total, item) => {
       // Use salePrice if it is a non-empty string, otherwise fallback to originalPrice
-      let priceStr =
+      const priceStr =
         typeof item.salePrice === "string" && item.salePrice.trim().length > 0
           ? item.salePrice
           : item.originalPrice;

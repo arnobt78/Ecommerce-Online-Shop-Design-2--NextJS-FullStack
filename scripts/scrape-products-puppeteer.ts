@@ -271,8 +271,8 @@ async function scrape() {
             }
           }
           if (ps.length === 0) ps = Array.from(document.querySelectorAll('main p, .product__description p, .rte p'));
-          let filtered = ps.map(p => p.textContent?.trim() || '').filter(text => text && !isGenericParagraph(text));
-          let preferred = filtered.filter(text => (productName && text.includes(productName)) || (brand && text.includes(brand)));
+          const filtered = ps.map(p => p.textContent?.trim() || '').filter(text => text && !isGenericParagraph(text));
+          const preferred = filtered.filter(text => (productName && text.includes(productName)) || (brand && text.includes(brand)));
           if (!description && preferred.length > 0) {
             description = preferred[0];
           } else if (!description && filtered.length > 0) {

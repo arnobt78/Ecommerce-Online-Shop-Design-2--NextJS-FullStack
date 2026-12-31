@@ -20,14 +20,6 @@ export async function GET() {
     // Calculate counter value: 13 + (intervals × 2) - increments every 45 minutes
     const counterValue = 13 + intervalsPassed * 2;
 
-    console.log(`[API] Timestamp calculation:`, {
-      currentTime: now.toISOString(),
-      startOfDay: startOfDay.toISOString(),
-      timeDiff: timeDiff,
-      intervalsPassed: intervalsPassed,
-      counterValue: counterValue,
-    });
-
     return NextResponse.json({
       orders: counterValue,
       intervalsPassed: intervalsPassed,

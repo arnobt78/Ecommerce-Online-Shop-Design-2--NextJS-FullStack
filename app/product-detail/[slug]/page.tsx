@@ -5,10 +5,10 @@ import { ProductProvider } from "@/context/ProductContext";
 export default async function ProductDetailSlugPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   // Restore product image and title only
-  const { slug } = await Promise.resolve(params);
+  const { slug } = await params;
   const product = products.find((p) => p.slug === slug);
   if (!product) {
     return (

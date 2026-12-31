@@ -45,7 +45,7 @@ export default function ContactForm() {
         orderNumber?: string;
         message?: string;
       } = {};
-      result.error.errors.forEach((err) => {
+      result.error.issues.forEach((err) => {
         if (err.path[0])
           fieldErrors[err.path[0] as keyof typeof fieldErrors] = err.message;
       });

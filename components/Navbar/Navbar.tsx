@@ -7,6 +7,7 @@ import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContextNew";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 
 type NavbarProps = {
   allProducts?: any[];
@@ -170,7 +171,7 @@ export default function Navbar({
         {/* Desktop Navbar (≥1185px) */}
         <div className="hidden [@media(min-width:1185px)]:flex items-center justify-between">
           <div className="flex items-center space-x-12">
-            <a href="/" className="flex items-center justify-center">
+            <Link href="/" className="flex items-center justify-center">
               <Image
                 src={
                   isHomePage && isInHeroSection
@@ -183,7 +184,7 @@ export default function Navbar({
                 style={{ width: 160, height: 48, minWidth: 120, maxWidth: 160 }}
                 priority
               />
-            </a>
+            </Link>
           </div>
 
           <nav
@@ -516,7 +517,7 @@ export default function Navbar({
             )}
           </Button>
           {/* Center logo */}
-          <a
+          <Link
             href="/"
             className="flex-1 flex justify-center"
             style={{ minWidth: 120, maxWidth: 120, width: 120, height: 48 }}
@@ -533,7 +534,7 @@ export default function Navbar({
               className="h-12 w-auto"
               style={{ width: 120, height: 48, minWidth: 120, maxWidth: 120 }}
             />
-          </a>
+          </Link>
           {/* Cart button */}
           <Button
             variant="ghost"

@@ -1,14 +1,14 @@
 # Snuzz Pro | E-Commerce Platform 2 - Next.js, Typescript, PostgreSQL, Stripe FullStack Project (including i18n, Iframe, OTP Auth, Educational Video Dashboard, SaaS Subscription System)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18.3.1-blue)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-blue)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC)](https://tailwindcss.com/)
-[![Prisma](https://img.shields.io/badge/Prisma-6.13-2D3748)](https://www.prisma.io/)
-[![i18next](https://img.shields.io/badge/i18next-25.5-purple)](https://www.i18next.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3.1-blue)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-38B2AC)](https://tailwindcss.com/)
+[![Prisma](https://img.shields.io/badge/Prisma-8-2D3748)](https://www.prisma.io/)
+[![i18next](https://img.shields.io/badge/i18next-27-purple)](https://www.i18next.com/)
 
-Production-ready Next.js 15 e-commerce platform with multi-language support (EN, PL, DE, CS), OTP authentication, cart & checkout, and an educational video dashboard (HeyGen iframe). Built for learning, teaching, and reuse.
+Next.js 16 demo e-commerce storefront with multi-language support (EN, PL, DE, CS), OTP authentication, cart & checkout, and an educational video dashboard (HeyGen iframe). Built for learning, teaching, and reuse.
 
 - **Live demo:** [https://snuzz-pro.vercel.app/](https://snuzz-pro.vercel.app/)
 
@@ -38,7 +38,7 @@ Production-ready Next.js 15 e-commerce platform with multi-language support (EN,
 
 Snuzz Pro is a full-stack e-commerce web app for nicotine pouches/snus. It demonstrates:
 
-- **Next.js 15** App Router, server and client components
+- **Next.js 16** App Router, server and client components
 - **Multi-language** (English, Polish, German, Czech) via i18next
 - **OTP login** (email → one-time code) with Prisma + PostgreSQL
 - **Cart & checkout** with persisted cart, promo support, and form validation (Zod)
@@ -55,9 +55,9 @@ The codebase is structured for clarity and reuse: shared contexts, hooks, and UI
 
 | Layer              | Technology                                                   |
 | ------------------ | ------------------------------------------------------------ |
-| Framework          | Next.js 15.2.8 (App Router)                                  |
-| Language           | TypeScript 5                                                 |
-| UI                 | React 18, Tailwind CSS, Radix UI, Lucide icons               |
+| Framework          | Next.js 16.5.3 (App Router)                                  |
+| Language           | TypeScript 5.9                                               |
+| UI                 | React 19.3.1, Tailwind CSS 4.3, Radix UI, Lucide icons       |
 | Data & API         | Prisma, PostgreSQL, Next.js Route Handlers                   |
 | State              | React Context (Cart, Language), TanStack Query (static data) |
 | i18n               | i18next, react-i18next                                       |
@@ -129,11 +129,11 @@ snuzz-pro/
 │   ├── products.ts         # Small product set (fallback)
 │   └── reviews.ts          # Testimonials for Review section
 ├── scripts/
-│   └── data/products.ts    # Full product list (used by app)
+│   └── data/products.ts    # 30-product local-image catalog (used by app)
 ├── prisma/
 │   └── schema.prisma      # User, Subscription, OrderCounter
-├── public/                 # Static assets, logos, payment icons
-├── middleware.ts           # Language cookie + x-initial-language header
+├── public/                 # Static assets, logos, payment icons, product images
+├── proxy.ts                # Language cookie + x-initial-language header
 ├── next.config.mjs
 ├── tailwind.config.ts
 ├── tsconfig.json
@@ -152,7 +152,7 @@ snuzz-pro/
 - **Login:** Email → send OTP (API + SMTP) → enter code → verify (API + Prisma); then redirect to dashboard.
 - **Dashboard:** Protected; sidebar with video list + settings; main area shows HeyGen iframe per video.
 - **Contact:** Form (name, email, order number, message) sent via SMTP; FAQ section.
-- **i18n:** EN, PL, DE, CS; cookie + middleware for SSR; language selector in navbar.
+- **i18n:** EN, PL, DE, CS; cookie + `proxy.ts` for SSR; language selector in navbar.
 - **Order counter:** `/api/orders` returns a value derived from time (e.g. 13 + intervals every 45 min) for “orders today” on the hero.
 
 ---
@@ -161,7 +161,7 @@ snuzz-pro/
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 26.x
 - npm (or yarn/pnpm)
 - PostgreSQL (local, Coolify, or Supabase)
 
@@ -383,7 +383,7 @@ No global Redux; all React Context + Query.
 ## Backend & Data
 
 - **Database:** PostgreSQL via Prisma. Models: `User` (id, email, otp), `Subscription`, `OrderCounter`. OTP is stored on User and cleared after successful verify.
-- **Product data:** Not from DB; static array in `scripts/data/products.ts` (and smaller set in `data/products.ts`). Replace with API or DB if you need dynamic products.
+- **Product data:** Not from DB; 30-product static array in `scripts/data/products.ts` with local `/product-images/*.webp` files. A smaller unused `data/products.ts` set remains. Replace with API or DB if you need dynamic products.
 - **Reviews:** Static array in `data/reviews.ts` for the home page review section.
 - **Order counter:** No DB; `/api/orders` computes a value from current time (e.g. 13 + 2 per 45‑minute interval) for display only.
 
@@ -391,15 +391,15 @@ No global Redux; all React Context + Query.
 
 ## Keywords
 
-Next.js 15, React 18, TypeScript, e-commerce, nicotine pouches, snus, Prisma, PostgreSQL, OTP authentication, i18n, internationalization, multi-language, cart, checkout, Tailwind CSS, Radix UI, Vercel, form validation, Zod, React Hook Form, TanStack Query, Nodemailer, SMTP, HeyGen, educational dashboard, iframe, reusable components, full stack.
+Next.js 16, React 19, TypeScript, e-commerce, nicotine pouches, snus, Prisma, PostgreSQL, OTP authentication, i18n, internationalization, multi-language, cart, checkout, Tailwind CSS, Radix UI, Vercel, form validation, Zod, React Hook Form, TanStack Query, Nodemailer, SMTP, HeyGen, educational dashboard, iframe, reusable components, full stack.
 
 ---
 
 ## Conclusion
 
-Snuzz Pro is a full-stack Next.js 15 e-commerce and learning template. It covers:
+Snuzz Pro is a full-stack Next.js 16 e-commerce and learning template. It covers:
 
-- App Router, API routes, middleware, and SSR-friendly i18n
+- App Router, API routes, `proxy.ts`, and SSR-friendly i18n
 - Cart and checkout with validation and persistence
 - OTP auth with Prisma and SMTP
 - Static product data and React Query

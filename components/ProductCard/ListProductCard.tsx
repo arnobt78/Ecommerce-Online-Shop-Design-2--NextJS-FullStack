@@ -82,8 +82,6 @@ export const ListProductCard: React.FC<ListProductCardProps> = ({
   addToCart,
 }) => {
   const { isHydrated } = useLanguage();
-  // DEBUG: Log the product names received as props to verify sort order
-  // console.log('[DEBUG] ListProductCard received products:', products.map(p => p.name || p.productName));
 
   // Use products as-is, do not re-sort. Parent controls sort order.
 
