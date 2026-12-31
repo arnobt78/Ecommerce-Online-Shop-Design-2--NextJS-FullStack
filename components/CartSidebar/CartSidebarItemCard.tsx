@@ -16,8 +16,6 @@ export default function CartSidebarItem({
   removeFromCart,
 }: CartSidebarItemProps) {
   const { t } = useLanguage();
-  // Debug: log the item object to see what is actually in the cart
-  console.log("CartSidebarItemCard item:", item);
 
   const handleViewProduct = () => {
     if (typeof window !== "undefined") {
@@ -76,7 +74,7 @@ export default function CartSidebarItem({
             €{" "}
             {(() => {
               // Use salePrice if it is a non-empty string, otherwise fallback to originalPrice
-              let price =
+              const price =
                 typeof item.salePrice === "string" &&
                 item.salePrice.trim().length > 0
                   ? item.salePrice

@@ -173,16 +173,20 @@ export default async function RootLayout({
                 function detectAndSetInitialLanguage() {
                   if (typeof window === "undefined") return "en";
                   
-                  // Try to get from localStorage first
+                  var cookieMatch = document.cookie.match(/(?:^|; )selectedLanguage=([^;]*)/);
+                  if (cookieMatch && ["en", "pl", "de", "cs"].includes(cookieMatch[1])) {
+                    return cookieMatch[1];
+                  }
+
                   var savedLanguage = localStorage.getItem("selectedLanguage");
-                  if (savedLanguage && ["en", "pl", "ru"].includes(savedLanguage)) {
+                  if (savedLanguage && ["en", "pl", "de", "cs"].includes(savedLanguage)) {
                     return savedLanguage;
                   }
                   
-                  // Fallback to browser language detection
                   var browserLang = navigator.language.toLowerCase();
                   if (browserLang.startsWith("pl")) return "pl";
-                  if (browserLang.startsWith("ru")) return "ru";
+                  if (browserLang.startsWith("de")) return "de";
+                  if (browserLang.startsWith("cs")) return "cs";
                   
                   return "en";
                 }

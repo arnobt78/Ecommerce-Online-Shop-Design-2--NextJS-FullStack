@@ -1,13 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
     unoptimized: true,
+  },
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
   },
   devIndicators: false,
   // Allow local IP for dev asset requests (fixes Safari crash)

@@ -1,13 +1,13 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { products } from "@/scripts/data/products";
+import { CATALOG_VERSION, products } from "@/scripts/data/products";
 import { ProductData } from "@/scripts/data/products";
 
 // Optimized product fetching with aggressive caching for static data
 export function useProducts() {
   return useQuery({
-    queryKey: ["products"],
+    queryKey: ["products", CATALOG_VERSION],
     queryFn: () => Promise.resolve(products), // Static data - no API calls needed
     staleTime: 1000 * 60 * 60 * 24, // 24 hours - static data doesn't change
     gcTime: 1000 * 60 * 60 * 24 * 7, // 7 days - keep in cache for a week
@@ -26,7 +26,7 @@ export function useFilteredProducts(filters: {
   sort?: string;
 }) {
   return useQuery({
-    queryKey: ["products", "filtered", filters],
+    queryKey: ["products", CATALOG_VERSION, "filtered", filters],
     queryFn: () => {
       let filteredProducts = [...products];
 

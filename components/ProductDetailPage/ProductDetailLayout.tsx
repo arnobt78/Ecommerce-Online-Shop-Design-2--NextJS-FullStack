@@ -304,15 +304,16 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
   const { t } = useLanguage();
   const router = useRouter();
   const { setCartItems } = useCart();
+  const searchParams = useSearchParams();
+  const { sharedProduct } = useProductContext();
+  const [quantity, setQuantity] = useState(1);
   let product: any = undefined;
   let idx = 0;
   try {
     // Defensive: Use context, prop, or fallback
-    const searchParams = useSearchParams();
     if (searchParams) {
       idx = Number(searchParams.get("idx")) || 0;
     }
-    const { sharedProduct } = useProductContext();
     product = sharedProduct || propProduct;
     if (!product && slug) {
       product = products.find((p: any) => p.slug === slug);
@@ -327,6 +328,11 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
     }
     product = undefined;
   }
+  // Memoize related products for the reel section for performance
+  const relatedProducts = useMemo(
+    () => (product ? getRelatedProducts(product, products) : []),
+    [product]
+  );
   // Defensive: If product is missing, render fallback
   if (!product) {
     return (
@@ -337,7 +343,6 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
       </div>
     );
   }
-  const [quantity, setQuantity] = useState(1);
 
   // Buy Now handler: Add item to cart and redirect to checkout
   const handleBuyNow = () => {
@@ -372,11 +377,6 @@ export const ProductDetailLayout: React.FC<ProductDetailLayoutProps> = ({
     // Navigate to checkout page
     router.push("/checkout");
   };
-  // Memoize related products for the reel section for performance
-  const relatedProducts = useMemo(
-    () => getRelatedProducts(product, products),
-    [product, products]
-  );
   return (
     <div className="w-full bg-white flex flex-col items-center pt-20 sm:pt-32">
       {/* Main Content */}

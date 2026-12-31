@@ -9,7 +9,24 @@ import React, {
 } from "react";
 
 // Import ProductData to ensure CartItem matches product props
-import type { ProductData } from "@/scripts/data/products";
+import { products, type ProductData } from "@/scripts/data/products";
+
+const catalogBySlug = new Map(products.map((product) => [product.slug, product]));
+
+// Keep persisted cart lines aligned with the current static catalog.
+function reconcileCartItems(storedItems: unknown): CartItem[] {
+  if (!Array.isArray(storedItems)) return [];
+
+  return storedItems.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const slug = "slug" in item && typeof item.slug === "string" ? item.slug : "";
+    const quantity =
+      "quantity" in item && typeof item.quantity === "number" ? item.quantity : 0;
+    const current = catalogBySlug.get(slug);
+    if (!current || quantity < 1) return [];
+    return [{ ...current, quantity }];
+  });
+}
 
 // CartItem extends ProductData and adds quantity. Use slug as unique id.
 export interface CartItem extends ProductData {
@@ -50,7 +67,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (storedItems) {
       try {
         const parsedItems = JSON.parse(storedItems);
-        setCartItems(parsedItems);
+        setCartItems(reconcileCartItems(parsedItems));
       } catch {
         // If parsing fails, keep empty array
       }

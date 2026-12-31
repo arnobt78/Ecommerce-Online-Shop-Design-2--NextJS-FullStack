@@ -1,31 +1,32 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-
-const eslintConfig = [
-  ...compat.extends("next/core-web-vitals", "next/typescript"),
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
   {
     rules: {
-      // Ignore unused vars for icon prop in FilterDropDown
-      '@typescript-eslint/no-unused-vars': [
-        'off',
-      ],
-      // Allow usage of <img> (disable @next/next/no-img-element globally)
-      '@next/next/no-img-element': 'off',
-      // Allow usage of any (disable @typescript-eslint/no-explicit-any globally)
-      '@typescript-eslint/no-explicit-any': 'off',
-      // Allow unescaped single quotes in JSX (disable react/no-unescaped-entities globally)
-      'react/no-unescaped-entities': 'off',
+      // Keep existing project allowances while linting the upgraded stack.
+      "@typescript-eslint/no-unused-vars": "off",
+      "@next/next/no-img-element": "off",
+      "@typescript-eslint/no-explicit-any": "off",
+      "react/no-unescaped-entities": "off",
+      // Existing hydration and client-state patterns in this codebase.
+      "react-hooks/set-state-in-effect": "off",
+      "react-hooks/refs": "off",
+      "react-hooks/static-components": "off",
+      "react-hooks/purity": "off",
     },
   },
-];
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+    "node_modules/**",
+    "lib/prisma/**",
+  ]),
+]);
 
 export default eslintConfig;

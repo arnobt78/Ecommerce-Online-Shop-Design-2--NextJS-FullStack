@@ -41,7 +41,7 @@ export function usePagePreload() {
   const preloadProducts = async () => {
     // Preload products data
     await queryClient.prefetchQuery({
-      queryKey: ["products"],
+      queryKey: ["products", (await import("@/scripts/data/products")).CATALOG_VERSION],
       queryFn: async () => {
         const { products } = await import("@/scripts/data/products");
         return products;

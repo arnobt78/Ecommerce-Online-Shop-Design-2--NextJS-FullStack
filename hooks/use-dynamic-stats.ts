@@ -19,7 +19,6 @@ export function useDynamicStats(): DynamicStatsHook {
 
   const fetchOrders = useCallback(async () => {
     try {
-      console.log("[Hook] Fetching orders from API...");
       const response = await axios.get("/api/orders", {
         headers: {
           "Cache-Control": "no-cache",
@@ -28,7 +27,6 @@ export function useDynamicStats(): DynamicStatsHook {
 
       if (response.status === 200) {
         const data = response.data;
-        console.log("[Hook] API Response:", data);
         setCurrentOrders(data.orders);
         setIsLoading(false);
       } else {

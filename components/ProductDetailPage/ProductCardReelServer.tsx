@@ -7,7 +7,7 @@ export function getRelatedProducts(
 ): ProductData[] {
   if (!currentProduct) return [];
   // Filter related products by productName, brand, or flavor
-  let relatedProducts: ProductData[] = products.filter(
+  const relatedProducts: ProductData[] = products.filter(
     (p) =>
       p.slug !== currentProduct.slug &&
       ((currentProduct.productName &&
@@ -27,7 +27,7 @@ export function getRelatedProducts(
     ...relatedProducts.map((p) => p.slug),
     currentProduct.slug,
   ]);
-  let restProducts = products.filter((p) => !alreadyShownSlugs.has(p.slug));
+  const restProducts = products.filter((p) => !alreadyShownSlugs.has(p.slug));
   // Shuffle restProducts for randomness
   for (let i = restProducts.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));

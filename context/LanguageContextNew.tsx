@@ -11,6 +11,10 @@ import React, {
 import { useTranslation } from "react-i18next";
 // import i18n from "@/lib/i18n";
 import { getInitialLanguage } from "@/lib/language-detection";
+import {
+  resolveClientLanguage,
+  setLanguageCookie,
+} from "@/lib/language-cookie";
 
 export type Language = "en" | "pl" | "de" | "cs";
 
@@ -59,17 +63,11 @@ export function LanguageProvider({
     // Only detect and change language after hydration (run once)
     if (typeof window !== "undefined") {
       setIsHydrated(true);
-      // After hydration, allow localStorage/browser detection
-      const savedLanguage = localStorage.getItem(
-        "selectedLanguage"
-      ) as Language;
-      if (
-        savedLanguage &&
-        ["en", "pl", "de", "cs"].includes(savedLanguage) &&
-        savedLanguage !== language
-      ) {
-        setLanguageState(savedLanguage);
-        i18nInstance.changeLanguage(savedLanguage);
+      // Cookie is written immediately on language change, so it wins over a stale localStorage value.
+      const resolvedLanguage = resolveClientLanguage(language);
+      if (resolvedLanguage !== language) {
+        setLanguageState(resolvedLanguage);
+        i18nInstance.changeLanguage(resolvedLanguage);
       }
     }
     // Only run once after mount
@@ -85,14 +83,13 @@ export function LanguageProvider({
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    // Immediately update i18n to prevent flicker
     i18nInstance.changeLanguage(lang);
-    // Set cookie for SSR consistency
-    if (typeof document !== "undefined") {
-      try {
-        document.cookie = `selectedLanguage=${lang}; path=/; max-age=31536000`;
-      } catch (e) {}
+    try {
+      localStorage.setItem("selectedLanguage", lang);
+    } catch {
+      // Ignore storage access errors; cookie remains the SSR source of truth.
     }
+    setLanguageCookie(lang);
   };
 
   // Enhanced translation function with interpolation

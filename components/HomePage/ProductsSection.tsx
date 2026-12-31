@@ -61,15 +61,16 @@ export default function ProductsSection() {
           {/* ListProductCard fetches and displays products from data/products.ts */}
           <ListProductCard products={displayProducts} />
           {/* Show all button */}
-          <Link href="/products" passHref legacyBehavior>
-            <Button
-              variant="ghost"
-              className="h-auto px-6 py-2 border-2 border-[#6DF4F9] rounded-[7.7px] text-gray-900 hover:text-gray-700 font-normal text-md sm:text-base justify-center sm:justify-start group mt-8 sm:mt-12"
-            >
+          <Button
+            asChild
+            variant="ghost"
+            className="h-auto px-6 py-2 border-2 border-[#6DF4F9] rounded-[7.7px] text-gray-900 hover:text-gray-700 font-normal text-md sm:text-base justify-center sm:justify-start group mt-8 sm:mt-12"
+          >
+            <Link href="/products">
               {t("home.products.showAll")}
               <ArrowRight className="ml-0 sm:ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

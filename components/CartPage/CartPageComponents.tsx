@@ -105,7 +105,7 @@ const CartPageComponents = () => {
   const getSubtotal = () => {
     return cartItems.reduce((total, item) => {
       // Use salePrice if it is a non-empty string, otherwise fallback to originalPrice
-      let priceStr =
+      const priceStr =
         typeof item.salePrice === "string" && item.salePrice.trim().length > 0
           ? item.salePrice
           : item.originalPrice;
@@ -293,7 +293,7 @@ const CartPageComponents = () => {
                                   €{" "}
                                   {(() => {
                                     // Use salePrice if it is a non-empty string, otherwise fallback to originalPrice
-                                    let price =
+                                    const price =
                                       typeof item.salePrice === "string" &&
                                       item.salePrice.trim().length > 0
                                         ? item.salePrice
@@ -380,11 +380,11 @@ const CartPageComponents = () => {
                 </div>
               </div>
 
-              <Link href="/checkout" passHref legacyBehavior>
-                <a className="max-w-sm w-full flex flex-row justify-center items-center py-3 px-6 bg-blue-500 shadow-sm rounded-md relative transition-all duration-200 hover:bg-blue-600 active:bg-blue-700 mx-auto mt-4 text-white font-semibold text-base">
-                  <Lock className="w-5 h-5 mr-2" />{" "}
-                  {t("cartPage.secureCheckout")}
-                </a>
+              <Link
+                href="/checkout"
+                className="max-w-sm w-full flex flex-row justify-center items-center py-3 px-6 bg-blue-500 shadow-sm rounded-md relative transition-all duration-200 hover:bg-blue-600 active:bg-blue-700 mx-auto mt-4 text-white font-semibold text-base"
+              >
+                <Lock className="w-5 h-5 mr-2" /> {t("cartPage.secureCheckout")}
               </Link>
 
               {/* delivery feature section */}

@@ -54,6 +54,7 @@ const ProductImage: React.FC<ProductImageProps> = React.memo(
     </div>
   )
 );
+ProductImage.displayName = "ProductImage";
 
 // ProductInfo component
 interface ProductInfoProps {
@@ -203,3 +204,4 @@ export const SingleProductCard: React.FC<SingleProductCardProps> = React.memo(
     );
   }
 );
+SingleProductCard.displayName = "SingleProductCard";

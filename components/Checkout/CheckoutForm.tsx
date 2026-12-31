@@ -117,15 +117,11 @@ const CheckoutForm = forwardRef<CheckoutFormRef, CheckoutFormProps>(
     // Expose validation method to parent component
     useImperativeHandle(ref, () => ({
       triggerValidation: async () => {
-        console.log("🔍 CheckoutForm: triggerValidation called");
         const isValid = await trigger();
-        console.log("🔍 CheckoutForm: validation result:", isValid);
-        console.log("🔍 CheckoutForm: current errors:", errors);
         return isValid;
       },
       getData: () => {
         const values = getValues();
-        console.log("🔍 CheckoutForm: getData called, values:", values);
         return values;
       },
     }));
