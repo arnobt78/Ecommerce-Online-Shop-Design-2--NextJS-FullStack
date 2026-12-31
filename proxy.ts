@@ -1,3 +1,4 @@
+// Language-only request proxy. Auth is not enforced here.
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 

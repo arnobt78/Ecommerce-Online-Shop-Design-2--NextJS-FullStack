@@ -1,3 +1,4 @@
+// Static 30-product catalog. Images live in public/product-images/.
 export type StockStatus = "in_stock" | "low_stock" | "last_3" | "no_stock";
 
 export interface ProductData {
@@ -12,10 +13,11 @@ export interface ProductData {
   flavor: string;
   strength: string;
   nicotinePerPouch: string;
+  glowColor: string;
 }
 
 // Bump when the static catalog shape or contents change so React Query caches refresh.
-export const CATALOG_VERSION = "local-30-v2";
+export const CATALOG_VERSION = "local-30-v3";
 
 export const products: ProductData[] = [
   {
@@ -30,6 +32,7 @@ export const products: ProductData[] = [
     strength: "Light",
     nicotinePerPouch: "3 mg",
     slug: "zyn-peach-mini",
+    glowColor: "#E8845D",
   },
   {
     productName: "Greatest Cold Dry",
@@ -43,6 +46,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "12 mg",
     slug: "greatest-cold-dry",
+    glowColor: "#5CB993",
   },
   {
     productName: "VELO Orange Spark",
@@ -56,6 +60,7 @@ export const products: ProductData[] = [
     strength: "Strong",
     nicotinePerPouch: "10.9 mg",
     slug: "velo-orange-spark",
+    glowColor: "#EE9D31",
   },
   {
     productName: "KURWA Just Berries",
@@ -69,6 +74,7 @@ export const products: ProductData[] = [
     strength: "Extra Strong",
     nicotinePerPouch: "16.3 mg",
     slug: "kurwa-just-berries",
+    glowColor: "#794E2F",
   },
   {
     productName: "Siberia Portion",
@@ -80,6 +86,7 @@ export const products: ProductData[] = [
     strength: "Super Strong",
     nicotinePerPouch: "34.4 mg",
     slug: "siberia-portion",
+    glowColor: "#5CB993",
   },
   {
     productName: "ICEBERG Black",
@@ -93,6 +100,7 @@ export const products: ProductData[] = [
     strength: "Extreme",
     nicotinePerPouch: "40 mg",
     slug: "iceberg-black",
+    glowColor: "#BA498C",
   },
   {
     productName: "XQS Tropical",
@@ -106,6 +114,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "8 mg",
     slug: "xqs-tropical",
+    glowColor: "#F2A931",
   },
   {
     productName: "Kelly White Sparkling Strawberry",
@@ -119,6 +128,7 @@ export const products: ProductData[] = [
     strength: "Light",
     nicotinePerPouch: "5 mg",
     slug: "kelly-white-sparkling-strawberry",
+    glowColor: "#D74061",
   },
   {
     productName: "Loop Creamy Cappucino Strong",
@@ -130,6 +140,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "9.4 mg",
     slug: "loop-creamy-cappucino-strong",
+    glowColor: "#976844",
   },
   {
     productName: "Pablo Ice Cold",
@@ -141,6 +152,7 @@ export const products: ProductData[] = [
     strength: "Extra Strong",
     nicotinePerPouch: "18 mg",
     slug: "pablo-ice-cold",
+    glowColor: "#5CB993",
   },
   {
     productName: "Killa Grape Ice",
@@ -152,6 +164,7 @@ export const products: ProductData[] = [
     strength: "Strong",
     nicotinePerPouch: "12.8 mg",
     slug: "killa-grape-ice",
+    glowColor: "#7A48A9",
   },
   {
     productName: "Helwit Mocha",
@@ -163,6 +176,7 @@ export const products: ProductData[] = [
     strength: "Light",
     nicotinePerPouch: "4.5 mg",
     slug: "helwit-mocha",
+    glowColor: "#794E2F",
   },
   {
     productName: "CUBA Cherry",
@@ -176,6 +190,7 @@ export const products: ProductData[] = [
     strength: "Extreme",
     nicotinePerPouch: "43 mg",
     slug: "cuba-cherry",
+    glowColor: "#B12439",
   },
   {
     productName: "White Fox Double Mint",
@@ -189,6 +204,7 @@ export const products: ProductData[] = [
     strength: "Strong",
     nicotinePerPouch: "12 mg",
     slug: "white-fox-double-mint",
+    glowColor: "#5CB993",
   },
   {
     productName: "Après Cactus Lime Extra Strong",
@@ -202,6 +218,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "8.25 mg",
     slug: "apres-cactus-lime-extra-strong",
+    glowColor: "#57A05C",
   },
   {
     productName: "77 Cola & Vanilla",
@@ -215,6 +232,7 @@ export const products: ProductData[] = [
     strength: "Strong",
     nicotinePerPouch: "10,4 mg",
     slug: "77-cola-and-vanilla",
+    glowColor: "#5B3023",
   },
   {
     productName: "XPCT Classic Raspberry & Mint",
@@ -228,6 +246,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "8 mg",
     slug: "xpct-classic-raspberry-mint",
+    glowColor: "#5CB993",
   },
   {
     productName: "FIX Pineapple Rum Coconut",
@@ -241,6 +260,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "9.8mg",
     slug: "fix-pineapple-rum-coconut",
+    glowColor: "#E4BD39",
   },
   {
     productName: "Puff & Pouch Anabolic Berry",
@@ -252,6 +272,7 @@ export const products: ProductData[] = [
     strength: "Strong",
     nicotinePerPouch: "11.66 mg",
     slug: "puff-pouch-anabolic-berry",
+    glowColor: "#942F68",
   },
   {
     productName: "ACE X Red Apple Cinnamon",
@@ -265,6 +286,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "8 mg",
     slug: "ace-x-red-apple-cinnamon",
+    glowColor: "#C52F39",
   },
   {
     productName: "SKRUF No.04 Fresh Mint Extra Strong",
@@ -276,6 +298,7 @@ export const products: ProductData[] = [
     strength: "Strong",
     nicotinePerPouch: "12 mg",
     slug: "skruf-fresh-mint-extra-strong",
+    glowColor: "#5CB993",
   },
   {
     productName: "Garant Extreme Cherry",
@@ -287,6 +310,7 @@ export const products: ProductData[] = [
     strength: "Extra Strong",
     nicotinePerPouch: "25 mg",
     slug: "garant-extreme-cherry",
+    glowColor: "#B12539",
   },
   {
     productName: "GARANT Extreme",
@@ -298,6 +322,7 @@ export const products: ProductData[] = [
     strength: "Extreme",
     nicotinePerPouch: "25 mg",
     slug: "garant-extreme",
+    glowColor: "#5CB993",
   },
   {
     productName: "CAMO Orange Bubble Gum",
@@ -309,6 +334,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "6 mg",
     slug: "camo-orange-bubble-gum",
+    glowColor: "#F08C27",
   },
   {
     productName: "X Cosmic Blast Extra Strong",
@@ -320,6 +346,7 @@ export const products: ProductData[] = [
     strength: "Extra Strong",
     nicotinePerPouch: "10 mg",
     slug: "x-cosmic-blast-extra-strong",
+    glowColor: "#DD5877",
   },
   {
     productName: "ACE X Cool mint",
@@ -333,6 +360,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "8 mg",
     slug: "ace-x-cool-mint",
+    glowColor: "#5CB993",
   },
   {
     productName: "Loop Creamy Cappucino Mini",
@@ -344,6 +372,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "6.8 mg",
     slug: "loop-creamy-cappucino-mini",
+    glowColor: "#976844",
   },
   {
     productName: "FUMi Tangy Apple Strong",
@@ -355,6 +384,7 @@ export const products: ProductData[] = [
     strength: "Medium",
     nicotinePerPouch: "8 mg",
     slug: "fumi-tangy-apple-strong",
+    glowColor: "#C52F39",
   },
   {
     productName: "Skruf Fresh Freeze Ultra Strong",
@@ -366,6 +396,7 @@ export const products: ProductData[] = [
     strength: "Extra Strong",
     nicotinePerPouch: "11,5 mg",
     slug: "skruf-fresh-freeze-ultra-strong",
+    glowColor: "#5CB993",
   },
   {
     productName: "On! Berry Regular",
@@ -377,5 +408,6 @@ export const products: ProductData[] = [
     strength: "Light",
     nicotinePerPouch: "3 mg",
     slug: "on-berry",
+    glowColor: "#942F68",
   },
 ];

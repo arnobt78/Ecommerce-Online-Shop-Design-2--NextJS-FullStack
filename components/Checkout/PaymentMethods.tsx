@@ -673,7 +673,7 @@ const PaymentMethods = forwardRef<PaymentMethodsRef, PaymentMethodsProps>(
           }}
           className="w-full bg-[#65bbe6]/60 hover:bg-[#65bbe6] transition transform duration-200 cursor-pointer text-gray-900 py-3 rounded-lg text-md font-bold flex items-center justify-center"
         >
-          {/* <Lock className="w-4 h-4 mr-1" /> Pay Now */}
+          <Lock className="w-4 h-4 mr-2" />
           {t("checkoutPage.payment.payNow")}
         </button>
 

@@ -18,11 +18,16 @@ export default function Navbar({
   allProducts = [],
   noBlur = false,
 }: NavbarProps) {
-  const { cartItems, setCartItems, cartOpen, setCartOpen } = useCart();
+  const { cartItems, addToCart, cartOpen, setCartOpen } = useCart();
   const { t } = useLanguage();
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [isInHeroSection, setIsInHeroSection] = useState(true);
+  const logoSrc =
+    isHomePage && isInHeroSection ? "/logo-white.svg" : "/logo-black.svg";
+  const logoSize = logoSrc.includes("white")
+    ? { width: 151, height: 40 }
+    : { width: 119, height: 32 };
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<any[]>([]);
@@ -34,16 +39,11 @@ export default function Navbar({
   // State to keep search results visible even when navbar is hidden
   const [keepSearchResultsVisible, setKeepSearchResultsVisible] =
     useState(false);
-  // Hydration state to avoid SSR mismatch for cart badge
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => {
-    setHydrated(true);
-  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const handleScroll = () => {
+    const syncNavbarFromScroll = () => {
       const isAtTop = window.scrollY === 0;
 
       // Keep navbar always visible on mobile (don't hide on scroll)
@@ -60,6 +60,11 @@ export default function Navbar({
         const heroSectionHeight = window.innerHeight * 0.9; // 90% of viewport height
         setIsInHeroSection(window.scrollY < heroSectionHeight);
       }
+    };
+
+    const handleScroll = () => {
+      const isAtTop = window.scrollY === 0;
+      syncNavbarFromScroll();
 
       // Close mobile menu when scrolling down (but not when search is focused)
       if (!isAtTop && mobileMenuOpen && !searchFocused) {
@@ -67,9 +72,18 @@ export default function Navbar({
       }
     };
 
+    // Navbar stays mounted across routes, so recompute after navigation and restore.
+    syncNavbarFromScroll();
+    const frameId = window.requestAnimationFrame(syncNavbarFromScroll);
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [mobileMenuOpen, searchFocused, isHomePage]);
+    window.addEventListener("pageshow", syncNavbarFromScroll);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("pageshow", syncNavbarFromScroll);
+    };
+  }, [mobileMenuOpen, searchFocused, isHomePage, pathname]);
 
   // Add search functionality
   useEffect(() => {
@@ -127,26 +141,8 @@ export default function Navbar({
   }
 
   // Add product to cart using CartItem shape (from data/products.ts)
-  const addToCart = (product: any) => {
-    setCartItems((prev) => {
-      const existingItem = prev.find((item) => item.slug === product.slug);
-      if (existingItem) {
-        return prev.map((item) =>
-          item.slug === product.slug
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      } else {
-        // Add full product object plus quantity
-        return [
-          ...prev,
-          {
-            ...product,
-            quantity: 1,
-          },
-        ];
-      }
-    });
+  const addProductToCart = (product: any) => {
+    addToCart(product, 1);
   };
 
   const getTotalItems = () => {
@@ -171,17 +167,14 @@ export default function Navbar({
         {/* Desktop Navbar (≥1185px) */}
         <div className="hidden [@media(min-width:1185px)]:flex items-center justify-between">
           <div className="flex items-center space-x-12">
-            <Link href="/" className="flex items-center justify-center">
+            <Link href="/" prefetch={true} className="flex items-center justify-center">
               <Image
-                src={
-                  isHomePage && isInHeroSection
-                    ? "/logo-white.svg"
-                    : "/logo-black.svg"
-                }
+                src={logoSrc}
                 alt="SNUZZ"
-                width={100}
-                height={100}
-                style={{ width: 160, height: 48, minWidth: 120, maxWidth: 160 }}
+                width={logoSize.width}
+                height={logoSize.height}
+                className="h-12 w-auto"
+                style={{ width: "auto", height: 48 }}
                 priority
               />
             </Link>
@@ -198,9 +191,10 @@ export default function Navbar({
               { label: t("nav.strength"), href: "/products?filter=strength" },
               { label: t("nav.snuzzpro"), href: "/pro" },
             ].map((item, index) => (
-              <a
+              <Link
                 key={index}
                 href={item.href}
+                prefetch={true}
                 className={`relative font-large hover:backdrop-blur-sm flex items-center justify-center hover:rounded-[7.7px] hover:px-3 hover:py-1.5 ${
                   isHomePage && isInHeroSection
                     ? "text-white hover:bg-white/20"
@@ -217,7 +211,7 @@ export default function Navbar({
                 }}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -240,7 +234,7 @@ export default function Navbar({
                 }`}
               />
               {showSearchResults && (
-                <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-2xl z-50 w-[300px] max-h-[390px] overflow-y-auto">
+                <div className="absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded-2xl z-[80] w-[300px] max-h-[390px] overflow-y-auto">
                   {searchResults.length > 0 ? (
                     <div className="p-0">
                       <div className="text-sm text-gray-500 mx-4 border-b border-gray-200 py-2 font-semibold text-center">
@@ -286,8 +280,9 @@ export default function Navbar({
                               }
                               className="flex items-center gap-2 p-2 hover:bg-[#3AF0F7]/10 rounded-xl transition-all duration-300 group"
                             >
-                              <a
+                              <Link
                                 href={`/product-detail/${product.slug || ""}`}
+                                prefetch={true}
                                 className="flex items-center flex-1 gap-2 min-w-0 cursor-pointer"
                                 onClick={() => {
                                   setSearchQuery("");
@@ -405,13 +400,13 @@ export default function Navbar({
                                     </span>
                                   )}
                                 </div>
-                              </a>
+                              </Link>
                               {/* <button
                                 type="button"
                                 className="flex-shrink-0 ml-2 focus:outline-none"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  addToCart(product);
+                                  addProductToCart(product);
                                 }}
                                 tabIndex={0}
                                 aria-label="Add to cart"
@@ -424,19 +419,19 @@ export default function Navbar({
                           ))}
                       </div>
                       <div className="border-t border-gray-200 mx-2">
-                        <button
+                        <Link
+                          href={`/products?search=${encodeURIComponent(
+                            searchQuery
+                          )}`}
+                          prefetch={true}
                           onClick={() => {
-                            // Navigate to /products with search param
-                            window.location.href = `/products?search=${encodeURIComponent(
-                              searchQuery
-                            )}`;
                             setSearchQuery("");
                             setShowSearchResults(false);
                           }}
-                          className="w-full text-center text-gray-900 font-semibold text-sm py-3 hover:bg-[#3AF0F7]/10 rounded-lg transition-colors"
+                          className="block w-full text-center text-gray-900 font-semibold text-sm py-3 hover:bg-[#3AF0F7]/10 rounded-lg transition-colors"
                         >
                           {t("nav.search.viewAll")}
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   ) : (
@@ -460,8 +455,8 @@ export default function Navbar({
               className="relative bg-gradient-to-r from-[#3AF0F7] to-[#8ef7fb] hover:from-[#2de0e7] hover:to-[#7ee6ea] text-gray-900 transition-all duration-300 transform hover:scale-110 rounded-md h-8 px-2"
             >
               <ShoppingBag className="w-4 h-4" />
-              {hydrated && getTotalItems() > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold animate-pulse">
+              {getTotalItems() > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">
                   {getTotalItems()}
                 </span>
               )}
@@ -519,20 +514,17 @@ export default function Navbar({
           {/* Center logo */}
           <Link
             href="/"
-            className="flex-1 flex justify-center"
+            prefetch={true}
+            className="flex-1 flex items-center justify-center"
             style={{ minWidth: 120, maxWidth: 120, width: 120, height: 48 }}
           >
             <Image
-              src={
-                isHomePage && isInHeroSection
-                  ? "/logo-white.svg"
-                  : "/logo-black.svg"
-              }
+              src={logoSrc}
               alt="SNUZZ"
-              width={120}
-              height={48}
-              className="h-12 w-auto"
-              style={{ width: 120, height: 48, minWidth: 120, maxWidth: 120 }}
+              width={logoSize.width}
+              height={logoSize.height}
+              className="h-auto w-[120px]"
+              style={{ width: 120, height: "auto" }}
             />
           </Link>
           {/* Cart button */}
@@ -542,8 +534,8 @@ export default function Navbar({
             className="relative bg-gradient-to-r from-[#3AF0F7] to-[#8ef7fb] hover:from-[#2de0e7] hover:to-[#7ee6ea] text-gray-900 transition-all duration-200 transform rounded-[6px] border border-gray-200 w-[47px] h-[38px] p-0"
           >
             <ShoppingBag className="w-8 h-8" />
-            {hydrated && getTotalItems() > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold animate-pulse">
+            {getTotalItems() > 0 && (
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-bold">
                 {getTotalItems()}
               </span>
             )}
@@ -570,13 +562,15 @@ export default function Navbar({
                 { label: t("nav.strength"), href: "/products?filter=strength" },
                 { label: t("nav.snuzzpro"), href: "/pro" },
               ].map((item, index) => (
-                <a
+                <Link
                   key={index}
                   href={item.href}
+                  prefetch={true}
                   className="block text-gray-700 hover:text-[#3AF0F7] hover:bg-gray-100 font-medium px-4 py-3"
+                  onClick={() => setMobileMenuOpen(false)}
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </div>
 
@@ -620,7 +614,7 @@ export default function Navbar({
               </div>
 
               {showSearchResults && searchQuery && (
-                <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-md z-50 max-h-80 overflow-y-auto shadow-lg">
+                <div className="absolute top-full left-0 right-0 bg-white border border-gray-200 rounded-md z-[80] max-h-80 overflow-y-auto shadow-lg">
                   {searchResults.length > 0 ? (
                     <div className="p-0">
                       <div className="text-sm text-gray-500 mx-2 border-b border-gray-200 py-2 font-semibold text-center">
@@ -666,8 +660,9 @@ export default function Navbar({
                               }
                               className="flex items-center gap-2 p-2 hover:bg-[#3AF0F7]/10 rounded-xl transition-all duration-300 group"
                             >
-                              <a
+                              <Link
                                 href={`/product-detail/${product.slug || ""}`}
+                                prefetch={true}
                                 className="flex items-center flex-1 gap-2 min-w-0 cursor-pointer"
                                 onClick={() => {
                                   setSearchQuery("");
@@ -785,13 +780,13 @@ export default function Navbar({
                                     </span>
                                   )}
                                 </div>
-                              </a>
+                              </Link>
                               {/* <button
                                 type="button"
                                 className="flex-shrink-0 ml-2 focus:outline-none"
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  addToCart(product);
+                                  addProductToCart(product);
                                 }}
                                 tabIndex={0}
                                 aria-label="Add to cart"
@@ -804,19 +799,19 @@ export default function Navbar({
                           ))}
                       </div>
                       <div className="border-t border-gray-200 mx-2">
-                        <button
+                        <Link
+                          href={`/products?search=${encodeURIComponent(
+                            searchQuery
+                          )}`}
+                          prefetch={true}
                           onClick={() => {
-                            // Navigate to /products with search param
-                            window.location.href = `/products?search=${encodeURIComponent(
-                              searchQuery
-                            )}`;
                             setSearchQuery("");
                             setShowSearchResults(false);
                           }}
-                          className="w-full text-center text-gray-900 font-semibold text-sm py-3 hover:bg-[#3AF0F7]/10 rounded-lg transition-colors"
+                          className="block w-full text-center text-gray-900 font-semibold text-sm py-3 hover:bg-[#3AF0F7]/10 rounded-lg transition-colors"
                         >
                           {t("nav.search.viewAll")}
-                        </button>
+                        </Link>
                       </div>
                     </div>
                   ) : (
@@ -872,7 +867,7 @@ export default function Navbar({
                     }`}
                     className="flex items-center gap-2 p-2 hover:bg-[#3AF0F7]/10 rounded-xl transition-all duration-300 group cursor-pointer"
                     onClick={() => {
-                      addToCart(product);
+                      addProductToCart(product);
                       setSearchQuery("");
                       setShowSearchResults(false);
                       setKeepSearchResultsVisible(false);
@@ -937,19 +932,18 @@ export default function Navbar({
                   </div>
                 ))}
                 <div className="border-t border-gray-200 py-2 mt-4">
-                  <button
+                  <Link
+                    href={`/products?search=${encodeURIComponent(searchQuery)}`}
+                    prefetch={true}
                     onClick={() => {
-                      window.location.href = `/products?search=${encodeURIComponent(
-                        searchQuery
-                      )}`;
                       setSearchQuery("");
                       setShowSearchResults(false);
                       setKeepSearchResultsVisible(false);
                     }}
-                    className="w-full text-center text-[#3AF0F7] hover:text-[#2de0e7] font-semibold text-sm py-2 hover:bg-[#3AF0F7]/5 rounded-lg transition-colors"
+                    className="block w-full text-center text-[#3AF0F7] hover:text-[#2de0e7] font-semibold text-sm py-2 hover:bg-[#3AF0F7]/5 rounded-lg transition-colors"
                   >
                     {t("nav.search.viewAll")}
-                  </button>
+                  </Link>
                 </div>
               </div>
             ) : (

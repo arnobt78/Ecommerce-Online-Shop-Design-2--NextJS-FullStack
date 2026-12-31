@@ -47,11 +47,11 @@ Project Name: Snuzz Pro
 
 Description: Next.js 16 demo e-commerce storefront for nicotine pouches/snus, with a 30-product local-image catalog, client cart/checkout, email OTP login, i18n (`en`/`pl`/`de`/`cs`), and an educational video dashboard.
 
-Current Status: Catalog localization, stack upgrade, Node 26 engines, and non-invasive guardrails are implemented on `preview-branch`. Independent verification and security review completed with warnings. Not production-ready.
+Current Status: Storefront UI shells, navbar hero-color sync, educational README, and security review are complete on `preview-branch` with warnings. `/commit-ready` is in progress. Not production-ready.
 
 Current Agile V Cycle: C1
 
-Current Gate: GATE-0002 implementation approved and completed; `/verify-deep` and `/review-security` completed; `/commit-ready` in progress. GATE-0003 Human Gate 2 remains not started.
+Current Gate: Storefront follow-up `/verify-deep` and `/review-security` completed with warnings; `/commit-ready` in progress. GATE-0003 Human Gate 2 remains not started.
 
 Populate and maintain these fields using verified project information.
 

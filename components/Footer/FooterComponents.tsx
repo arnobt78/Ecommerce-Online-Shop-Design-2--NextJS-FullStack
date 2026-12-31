@@ -42,7 +42,6 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/LanguageContextNew";
 import Image from "next/image";
 
-import { useRouter } from "next/navigation";
 import { LanguageSelector } from "../LanguageSelector/LanguageSelector";
 
 // FooterSection
@@ -54,6 +53,29 @@ interface FooterSectionProps {
   sectionKey: string;
 }
 
+function footerHref(
+  item: string,
+  t: (key: string) => string
+): string {
+  if (item === t("footer.information.terms")) return "/terms";
+  if (item === t("footer.information.privacy")) return "/terms";
+  if (item === t("footer.information.refund")) return "/contact";
+  if (item === t("footer.information.faq")) return "/contact";
+  if (item === t("footer.shop.brands")) return "/products";
+  if (item === t("footer.shop.flavours")) return "/products";
+  if (item === t("footer.shop.strength")) return "/products";
+  if (item === t("footer.shop.snuzzpro")) return "/pro";
+  if (item === t("footer.favorites.zynAppleMint"))
+    return "/product-detail/zyn-peach-mini";
+  if (item === t("footer.favorites.veloPeppermint"))
+    return "/product-detail/velo-orange-spark";
+  if (item === t("footer.favorites.killaGrape"))
+    return "/product-detail/killa-grape-ice";
+  if (item === t("footer.favorites.puffGrape"))
+    return "/product-detail/puff-pouch-anabolic-berry";
+  return "/";
+}
+
 export function FooterSection({
   title,
   items,
@@ -61,7 +83,6 @@ export function FooterSection({
   onToggle,
   sectionKey,
 }: FooterSectionProps) {
-  const router = useRouter();
   const { t } = useLanguage();
 
   return (
@@ -86,41 +107,13 @@ export function FooterSection({
       >
         {items.map((item) => (
           <li key={item}>
-            <a
-              href="#"
+            <Link
+              href={footerHref(item, t)}
+              prefetch={true}
               className="transition-colors text-sm sm:text-base hover:text-gray-900 font-semibold sm:font-normal block py-1"
-              onClick={() => {
-                // Handle navigation for terms, privacy, refund, and FAQ links
-                if (item === t("footer.information.terms"))
-                  router.push("/terms");
-                if (item === t("footer.information.privacy"))
-                  router.push("/terms");
-                if (item === t("footer.information.refund"))
-                  router.push("/contact");
-                if (item === t("footer.information.faq"))
-                  router.push("/contact");
-
-                // handle navigation for products, flavours, and strengths
-                if (item === t("footer.shop.brands")) router.push("/products");
-                if (item === t("footer.shop.flavours"))
-                  router.push("/products");
-                if (item === t("footer.shop.strength"))
-                  router.push("/products");
-                if (item === t("footer.shop.snuzzpro")) router.push("/pro");
-
-                // handle navigation for favorites in product detail
-                if (item === t("footer.favorites.zynAppleMint"))
-                  router.push("/product-detail/zyn-peach-mini");
-                if (item === t("footer.favorites.veloPeppermint"))
-                  router.push("/product-detail/velo-orange-spark");
-                if (item === t("footer.favorites.killaGrape"))
-                  router.push("/product-detail/killa-grape-ice");
-                if (item === t("footer.favorites.puffGrape"))
-                  router.push("/product-detail/puff-pouch-anabolic-berry");
-              }}
             >
               {item}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
@@ -135,21 +128,20 @@ interface FooterContactProps {
 }
 
 export function FooterContact({ open, onToggle }: FooterContactProps) {
-  const router = useRouter();
   const { t } = useLanguage();
 
   return (
     <div className="text-center sm:text-left flex flex-col justify-center items-center sm:items-start h-full sm:min-h-[120px] py-4 sm:py-0">
       <div className={`sm:block ${open ? "block" : "block sm:block"}`}>
         <Button
+          asChild
           variant="ghost"
           className="h-auto px-6 py-2 border-2 border-[#6DF4F9] rounded-[7.7px] text-gray-900 hover:text-gray-700 font-normal text-md sm:text-base justify-center sm:justify-start group"
-          onClick={() => {
-            router.push("/contact");
-          }}
         >
-          {t("footer.contact.title")}
-          <ArrowRight className="ml-0 sm:ml-0 w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+          <Link href="/contact" prefetch={true}>
+            {t("footer.contact.title")}
+            <ArrowRight className="ml-0 sm:ml-0 w-3 h-3 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </Button>
       </div>
     </div>
@@ -160,14 +152,14 @@ export function FooterContact({ open, onToggle }: FooterContactProps) {
 export function FooterLogoSocial() {
   return (
     <div className="sm:col-span-2 lg:col-span-1 text-center flex flex-col relative h-full min-h-[120px]">
-      <Link href="/" aria-label="Go to homepage">
+      <Link href="/" prefetch={true} aria-label="Go to homepage">
         <Image
           src="/logo-black.svg"
           alt="SNUZZ Logo"
-          width={100}
-          height={100}
-          style={{ width: 140, height: 40, minWidth: 120, maxWidth: 160 }}
-          className="mb-2 sm:mb-0 mx-auto mt-4 sm:mt-0"
+          width={119}
+          height={32}
+          style={{ width: "auto", height: 40 }}
+          className="mb-2 sm:mb-0 mx-auto mt-4 sm:mt-0 h-10 w-auto"
           priority
         />
       </Link>

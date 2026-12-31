@@ -5,26 +5,40 @@ import { useState } from "react";
 import ReviewSection from "@/components/Review/ReviewCardSection";
 import { ListProductCard } from "@/components/ProductCard/ListProductCard";
 import { CategoryFilterMenuBar } from "@/components/CategoryFilter/CategoryFilterMenuBar";
-import { useInitialFilter } from "@/app/products/useInitialFilter";
 import { ProductData } from "@/scripts/data/products";
-import { useSearchParams } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContextNew";
 import { PageCache, usePagePreload } from "@/components/PageCache";
+import { RevealWords } from "@/components/RevealOnScroll";
+
+type ProductFilter = "brands" | "flavors" | "strength" | "sort";
 
 interface ProductPageClientProps {
   products: ProductData[];
+  initialFilter?: string;
+  initialSearch?: string;
+}
+
+function parseInitialFilter(value?: string): ProductFilter | undefined {
+  if (
+    value === "brands" ||
+    value === "flavors" ||
+    value === "strength" ||
+    value === "sort"
+  ) {
+    return value;
+  }
+  return undefined;
 }
 
 export default function ProductPageClient({
   products,
+  initialFilter: initialFilterParam,
+  initialSearch = "",
 }: ProductPageClientProps) {
   const { t } = useLanguage();
-  const initialFilter = useInitialFilter();
-  const searchParams = useSearchParams();
+  const initialFilter = parseInitialFilter(initialFilterParam);
   const { preloadAllData } = usePagePreload();
-
-  // Read search param from URL using Next.js hook
-  const search = searchParams?.get("search") || "";
+  const search = initialSearch;
 
   // All cart logic is now handled globally via CartContext
   // Remove local pagination, let ListProductCard handle it
@@ -63,7 +77,7 @@ export default function ProductPageClient({
       ];
       setSelectedSort(sortOptions[0]);
     }
-  }, [initialFilter]);
+  }, [initialFilter, t]);
 
   // Extract unique brands, flavors, strengths from real data
   const brands = Array.from(new Set(products.map((p: ProductData) => p.brand)));
@@ -151,25 +165,20 @@ export default function ProductPageClient({
 
   return (
     <PageCache pageKey="products" preloadData={preloadAllData}>
-      <div className="bg-transparent">
+      <div className="bg-transparent products-page-enter">
         {/* Header and CartSidebar are now global in layout.tsx */}
         <main className="pt-20 sm:pt-24">
-          {/* Hero Section */}
-          {/* <section className="py-2 sm:py-4"> */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center mb-2">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center mb-2 products-page-enter-title">
             <h1 className="text-3xl sm:text-4xl font-semibold text-gray-900 text-center">
-              {t("products.title")}
+              <RevealWords text={t("products.title")} />
             </h1>
-            {/* <p className="text-gray-600 text-md">{t("products.subtitle")}</p> */}
           </div>
-          {/* </section> */}
 
-          {/* Category Filter, Product List, and Pagination (Reusable Components) */}
           <div className="max-w-7xl mx-auto px-1 sm:px-0 py-2 sm:py-4">
-            {/* Category Filter */}
-            <div className="mb-0 flex justify-center w-full">
+            <div className="relative z-40 mb-0 flex justify-center w-full overflow-visible products-page-enter-filters">
               <CategoryFilterMenuBar
                 onFilterChange={handleFilterChange}
+                initialFilter={initialFilter}
                 selectedBrands={selectedBrands}
                 setSelectedBrands={setSelectedBrands}
                 selectedFlavors={selectedFlavors}

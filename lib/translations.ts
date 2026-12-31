@@ -1,3 +1,4 @@
+// UI copy for en, pl, de, and cs. Add every new key to all four locales.
 export const translations = {
   // - - - - - - - - - - - - - - - - - - - - - English Texts - - - - - - - - - - - - - - - - - - - - -
   en: {
@@ -79,6 +80,8 @@ export const translations = {
     "pro.hero.subtitle2": "Become professional snus user with snuzz PRO.",
     "pro.hero.tryFree": "Try for free",
     "pro.hero.login": "Log in",
+    "pro.hero.demoHint":
+      "Demo tip: use email OTP login to open the educational dashboard and watch the Snuzz course videos.",
     "pro.hero.scrollDown": "Scroll Down",
     "pro.product.unleashPower": "Unleash the Power of",
     "pro.product.knowledge": "Knowledge with snuzz PRO",
@@ -135,6 +138,8 @@ export const translations = {
 
     // Login Page
     "login.welcome": "Welcome to snuzz PRO",
+    "login.demoHint":
+      "Demo tip: enter your email, receive a one-time code, then log in to visit the Snuzz educational dashboard.",
     "login.emailPlaceholder": "Enter Your Email",
     "login.sendCode": "Send code",
     "login.sendingCode": "Sending code...",
@@ -211,6 +216,10 @@ export const translations = {
     "cart.decreaseQuantity": "Decrease quantity",
     "cart.increaseQuantity": "Increase quantity",
     "cart.removeFromCart": "Remove from cart",
+    "cart.toast.added": "Added to cart",
+    "cart.toast.removed": "Removed from cart",
+    "cart.toast.increased": "Quantity increased",
+    "cart.toast.decreased": "Quantity decreased",
 
     // Cart Page
     "cartPage.empty.title": "Your cart is empty",
@@ -581,6 +590,8 @@ export const translations = {
       "Zostań profesjonalnym użytkownikiem snusu dzięki snuzz PRO.",
     "pro.hero.tryFree": "Wypróbuj za darmo",
     "pro.hero.login": "Zaloguj się",
+    "pro.hero.demoHint":
+      "Wskazówka demo: zaloguj się kodem OTP z e-maila, aby otworzyć panel edukacyjny i obejrzeć filmy Snuzz.",
     "pro.hero.scrollDown": "Przewijaj",
     "pro.product.unleashPower": "Weź odpowiedzialność za swoje zdrowie dzięki",
     "pro.product.knowledge": "za swoje zdrowie dzięki snuzz PRO",
@@ -637,6 +648,8 @@ export const translations = {
 
     // Login Page
     "login.welcome": "Witamy w snuzz PRO",
+    "login.demoHint":
+      "Wskazówka demo: podaj e-mail, odbierz kod jednorazowy i zaloguj się, aby otworzyć panel edukacyjny Snuzz.",
     "login.emailPlaceholder": "Wprowadź swój email",
     "login.sendCode": "Wyślij kod",
     "login.sendingCode": "Wysyłanie kodu...",
@@ -713,6 +726,10 @@ export const translations = {
     "cart.decreaseQuantity": "Zmniejsz ilość",
     "cart.increaseQuantity": "Zwiększ ilość",
     "cart.removeFromCart": "Usuń z koszyka",
+    "cart.toast.added": "Dodano do koszyka",
+    "cart.toast.removed": "Usunięto z koszyka",
+    "cart.toast.increased": "Zwiększono ilość",
+    "cart.toast.decreased": "Zmniejszono ilość",
 
     // Cart Page
     "cartPage.empty.title": "Twój koszyk jest pusty",
@@ -1092,6 +1109,8 @@ export const translations = {
     "pro.hero.subtitle2": "Mit snuzz PRO hast du die Kontrolle.",
     "pro.hero.tryFree": "Kostenlose Testversion",
     "pro.hero.login": "Anmelden",
+    "pro.hero.demoHint":
+      "Demo-Hinweis: Melden Sie sich per E-Mail-OTP an, um das Lern-Dashboard zu öffnen und die Snuzz-Kursvideos anzusehen.",
     "pro.hero.scrollDown": "Scroll",
     "pro.product.unleashPower": "Entfesseln Sie die Kraft",
     "pro.product.knowledge": "des Wissens mit snuzz PRO",
@@ -1150,6 +1169,8 @@ export const translations = {
 
     // Login Page
     "login.welcome": "Willkommen bei snuzz PRO",
+    "login.demoHint":
+      "Demo-Hinweis: E-Mail eingeben, Einmalcode empfangen und anmelden, um das Snuzz-Lern-Dashboard zu öffnen.",
     "login.emailPlaceholder": "Geben Sie Ihre E-Mail ein",
     "login.sendCode": "Code senden",
     "login.sendingCode": "Code wird gesendet...",
@@ -1229,6 +1250,10 @@ export const translations = {
     "cart.decreaseQuantity": "Menge verringern",
     "cart.increaseQuantity": "Menge erhöhen",
     "cart.removeFromCart": "Entfernen",
+    "cart.toast.added": "Zum Warenkorb hinzugefügt",
+    "cart.toast.removed": "Aus dem Warenkorb entfernt",
+    "cart.toast.increased": "Menge erhöht",
+    "cart.toast.decreased": "Menge verringert",
 
     // Cart Page
     "cartPage.empty.title": "Ihr Warenkorb ist leer",
@@ -1608,6 +1633,8 @@ export const translations = {
       "Minimizujte negativní dopady nikotinových sáčku se snuzz PRO.",
     "pro.hero.tryFree": "Vyzkoušet zdarma",
     "pro.hero.login": "Přihlásit se",
+    "pro.hero.demoHint":
+      "Demo tip: přihlaste se e-mailovým OTP a otevřete vzdělávací nástěnku s videokurzy Snuzz.",
     "pro.hero.scrollDown": "Skroluj",
     "pro.product.unleashPower": "Uvolněte sílu",
     "pro.product.knowledge": "znalostí s snuzz PRO",
@@ -1663,6 +1690,8 @@ export const translations = {
 
     // Login Page
     "login.welcome": "Vítejte ve snuzz PRO",
+    "login.demoHint":
+      "Demo tip: zadejte e-mail, přijměte jednorázový kód a přihlaste se do vzdělávací nástěnky Snuzz.",
     "login.emailPlaceholder": "Zadejte svůj e-mail",
     "login.sendCode": "Odeslat kód",
     "login.sendingCode": "Odesílání kódu...",
@@ -1740,6 +1769,10 @@ export const translations = {
     "cart.decreaseQuantity": "Snížit množství",
     "cart.increaseQuantity": "Zvýšit množství",
     "cart.removeFromCart": "Odebrat z košíku",
+    "cart.toast.added": "Přidáno do košíku",
+    "cart.toast.removed": "Odebráno z košíku",
+    "cart.toast.increased": "Množství zvýšeno",
+    "cart.toast.decreased": "Množství sníženo",
 
     // Cart Page
     "cartPage.empty.title": "Váš košík je prázdný",

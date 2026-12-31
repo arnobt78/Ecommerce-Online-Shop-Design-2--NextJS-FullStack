@@ -69,7 +69,7 @@ const ProductQuantityDropdownList: React.FC<
 > = ({ quantityOptions, value, onChange, listRef }) => (
   <div
     ref={listRef}
-    className="absolute left-1/2 -translate-x-1/2 z-50 mt-1 w-[110px] max-h-[303px] bg-white border border-black/15 rounded-xl shadow-2xl overflow-y-auto mx-auto"
+    className="absolute left-1/2 -translate-x-1/2 z-[80] mt-1 w-[110px] max-h-[303px] bg-white border border-black/15 rounded-xl shadow-2xl overflow-y-auto mx-auto"
     style={{
       boxShadow: "0px 30px 60px rgba(0,0,0,0.2)",
       minWidth: 60,
@@ -173,7 +173,7 @@ export const ProductQuantityDropdownSection: React.FC<
       className="flex flex-row items-center justify-between w-full select-none"
       style={{ minWidth: 60 }}
     >
-      <div ref={dropdownRef} className="relative">
+      <div ref={dropdownRef} className={`relative ${open ? "z-[80]" : "z-10"}`}>
         <button
           type="button"
           aria-haspopup="listbox"

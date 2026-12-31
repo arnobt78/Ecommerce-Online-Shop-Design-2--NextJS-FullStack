@@ -1,5 +1,6 @@
 "use client";
 
+// Catalog card used on home, products, and related-product reels.
 import React from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContextNew";
@@ -39,11 +40,11 @@ interface ProductImageProps {
 }
 const ProductImage: React.FC<ProductImageProps> = React.memo(
   ({ productImage, productName }) => (
-    <div className="absolute left-1/2 top-[12px] sm:top-[12px] -translate-x-1/2 w-[190px] h-[190px] sm:w-[280px] sm:h-[280px] flex items-center justify-center">
+    <div className="can-image-glow absolute left-1/2 top-[12px] sm:top-[12px] -translate-x-1/2 w-[190px] h-[190px] sm:w-[280px] sm:h-[280px] flex items-center justify-center overflow-hidden">
       <Image
         src={productImage}
         alt={productName}
-        className="object-contain rounded-[12px] w-full h-full"
+        className="object-contain rounded-[12px] w-full h-full product-image-zoom"
         width={280}
         height={280}
         loading="eager"
@@ -101,14 +102,15 @@ interface AddToCartButtonProps {
 const AddToCartButton: React.FC<AddToCartButtonProps> = ({ addToCart }) => {
   const { t } = useLanguage();
   return (
-    <div className="relative flex flex-row items-end gap-1 min-w-[40px] justify-end">
-      <div className="w-[36px] h-[36px] rounded-full bg-[#CCEBE5] z-0 absolute right-0 bottom-0" />
-      <div className="w-[28px] h-[28px] rounded-full bg-[#DDFFF8] z-0 absolute right-1 bottom-1" />
+    <div className="relative flex flex-row items-end gap-1 min-w-[56px] justify-end">
+      <div className="w-[52px] h-[52px] rounded-full bg-[#CCEBE5] z-0 absolute right-0 bottom-0" />
+      <div className="w-[44px] h-[44px] rounded-full bg-[#DDFFF8] z-0 absolute right-1 bottom-1" />
       <button
-        className="w-[28px] h-[28px] flex items-center justify-center z-10 focus:outline-none absolute right-1 bottom-1 cursor-pointer rounded-full hover:bg-[#fff] active:bg-[#B2E0DF] scale-105 transition-transform duration-300 ease-in-out"
+        className="w-[44px] h-[44px] flex items-center justify-center z-10 focus:outline-none absolute right-1 bottom-1 cursor-pointer rounded-full hover:bg-[#fff] active:bg-[#B2E0DF] scale-105 transition-transform duration-300 ease-in-out"
         onClick={(e) => {
           e.stopPropagation();
-          addToCart && addToCart(e);
+          e.preventDefault();
+          if (addToCart) addToCart(e);
         }}
         aria-label={t("products.cart.addToBasket")}
         type="button"
@@ -117,8 +119,8 @@ const AddToCartButton: React.FC<AddToCartButtonProps> = ({ addToCart }) => {
         <svg
           xmlns="http://www.w3.org/2000/svg"
           xmlnsXlink="http://www.w3.org/1999/xlink"
-          width="15"
-          height="14"
+          width="18"
+          height="17"
           viewBox="0 0 15 14"
           fill="none"
         >
@@ -160,6 +162,7 @@ interface SingleProductCardProps {
   stockStatus: StockStatus;
   addToCart?: (e?: React.MouseEvent) => void;
   onCardClick?: () => void;
+  glowColor?: string;
 }
 
 export const SingleProductCard: React.FC<SingleProductCardProps> = React.memo(
@@ -172,13 +175,15 @@ export const SingleProductCard: React.FC<SingleProductCardProps> = React.memo(
     stockStatus,
     addToCart,
     onCardClick,
+    glowColor = "#3AF0F7",
   }) => {
     return (
       <div
-        className="relative w-full h-[240px] sm:max-w-[248px] sm:h-[329px] rounded-[16px] mx-auto overflow-hidden shadow-lg flex-shrink hover:scale-[1.01] transition-transform duration-300 ease-in-out cursor-pointer"
+        className="relative w-full h-[240px] sm:max-w-[248px] sm:h-[329px] rounded-[16px] mx-auto overflow-visible shadow-lg flex-shrink cursor-pointer product-card-motion"
         style={{
           background: "linear-gradient(180deg, #CEF6F8 0%, #F0F1F1 100%)",
           minWidth: 0,
+          ["--glow-color" as string]: glowColor,
         }}
         onClick={onCardClick}
       >
@@ -191,7 +196,7 @@ export const SingleProductCard: React.FC<SingleProductCardProps> = React.memo(
         {/* Product name, prices, and Add to Basket (bottom area) */}
         <div className="absolute left-2 right-2 bottom-3 flex flex-row items-end justify-between min-w-0">
           {/* ProductInfo gets a max-w to prevent overflow, AddToCartButton stays fixed right */}
-          <div className="flex-1 min-w-0 max-w-[110px]">
+          <div className="flex-1 min-w-0 max-w-[110px] sm:max-w-[160px]">
             <ProductInfo
               productName={productName}
               salePrice={salePrice}
